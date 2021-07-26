@@ -11,7 +11,7 @@
         android:layout_height="wrap_content">
 
         <EditText
-            android:id="@+id/emailEditText"
+            android:id="@+id/loginEmail"
             android:layout_width="383dp"
             android:layout_height="50dp"
             android:layout_marginTop="36dp"
@@ -25,10 +25,10 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.571"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/signInView" />
+            app:layout_constraintTop_toBottomOf="@+id/signUpView" />
 
         <EditText
-            android:id="@+id/passwordEditText"
+            android:id="@+id/loginPassword"
             android:layout_width="383dp"
             android:layout_height="50dp"
             android:layout_marginTop="24dp"
@@ -42,28 +42,30 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.571"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/emailEditText" />
+            app:layout_constraintTop_toBottomOf="@+id/loginEmail" />
 
         <Button
             android:id="@+id/loginButton"
             android:layout_width="212dp"
             android:layout_height="67dp"
             android:layout_marginTop="44dp"
+            android:onClick="onClickLoginButton"
             android:text="Login"
             app:backgroundTint="#2867B2"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.497"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/passwordEditText" />
+            app:layout_constraintTop_toBottomOf="@+id/loginPassword" />
 
         <Button
-            android:id="@+id/joinButton"
+            android:id="@+id/loginJoinButton"
             style="?android:attr/borderlessButtonStyle"
             android:layout_width="143dp"
             android:layout_height="45dp"
             android:layout_marginTop="16dp"
             android:layout_marginEnd="12dp"
             android:layout_marginRight="12dp"
+            android:onClick="onClickSignUpButton"
             android:text="Join Now"
             android:textColor="#2867B2"
             android:textSize="12sp"
@@ -74,7 +76,7 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <ImageView
-            android:id="@+id/logo"
+            android:id="@+id/signUpLogo"
             android:layout_width="173dp"
             android:layout_height="32dp"
             android:layout_marginStart="16dp"
@@ -87,7 +89,7 @@
             tools:srcCompat="@drawable/logo" />
 
         <TextView
-            android:id="@+id/signInView"
+            android:id="@+id/signUpView"
             android:layout_width="174dp"
             android:layout_height="50dp"
             android:layout_marginStart="16dp"
@@ -98,6 +100,6 @@
             android:textSize="34sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/logo" />
+            app:layout_constraintTop_toBottomOf="@+id/signUpLogo" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

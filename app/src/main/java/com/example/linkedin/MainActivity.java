@@ -2,6 +2,7 @@ package com.example.linkedin;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -17,16 +18,18 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_login);
 
         loginButton = (Button)findViewById(R.id.loginButton);
-        signUpButton = (Button)findViewById(R.id.joinButton);
-        email = (EditText)findViewById(R.id.emailEditText);
-        password = (EditText)findViewById(R.id.passwordEditText);
+        signUpButton = (Button)findViewById(R.id.loginJoinButton);
+        email = (EditText)findViewById(R.id.loginEmail);
+        password = (EditText)findViewById(R.id.loginPassword);
 
-        loginButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                System.out.println(email.getText());
-            }
-        });
+    }
 
+    public void onClickLoginButton(View view) {
+        System.out.println(email.getText());
+    }
+
+    public void onClickSignUpButton(View view) {
+        Intent intent = new Intent(this, SignUpActivity.class);
+        startActivity(intent);
     }
 }
