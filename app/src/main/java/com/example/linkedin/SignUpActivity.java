@@ -1,6 +1,7 @@
 package com.example.linkedin;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.MutableLiveData;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -8,6 +9,9 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
+
+import com.example.linkedin.Model.User;
+import com.example.linkedin.ViewModel.UserViewModel;
 
 public class SignUpActivity extends AppCompatActivity {
 	Button signUpButton, signInButton;
@@ -18,14 +22,14 @@ public class SignUpActivity extends AppCompatActivity {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_sign_up);
 
-		signUpButton = (Button)findViewById(R.id.signUpButton);
-		signInButton = (Button)findViewById(R.id.signInButton);
-		firstName = (EditText)findViewById(R.id.signUpFirstName);
-		lastName = (EditText)findViewById(R.id.signUpLastName);
-		email = (EditText)findViewById(R.id.signUpEmail);
-		password = (EditText)findViewById(R.id.signUpPassword);
-		password2 = (EditText)findViewById(R.id.signUpPassword2);
-		phoneNumber = (EditText)findViewById(R.id.signUpPhone);
+		signUpButton = findViewById(R.id.signUpButton);
+		signInButton = findViewById(R.id.signInButton);
+		firstName = findViewById(R.id.signUpFirstName);
+		lastName = findViewById(R.id.signUpLastName);
+		email = findViewById(R.id.signUpEmail);
+		password = findViewById(R.id.signUpPassword);
+		password2 = findViewById(R.id.signUpPassword2);
+		phoneNumber = findViewById(R.id.signUpPhone);
 	}
 
 	public void onClickSignInButton(View view) {
@@ -37,10 +41,27 @@ public class SignUpActivity extends AppCompatActivity {
 		if (!isFormValidated())
 			return;
 
-		if (signUpUser() < 0)
-		{
-			System.out.println("error in save user");
-		}
+		UserViewModel userViewModel = new UserViewModel();
+
+		MutableLiveData<String> mutableLiveDataJWT =
+				userViewModel.signUp(new User(
+						email.getText().toString(),
+						password.getText().toString(),
+						firstName.getText().toString(),
+						lastName.getText().toString(),
+						phoneNumber.getText().toString()));
+
+		mutableLiveDataJWT.observeForever( response -> {
+			if (response.equals("NOK")) {
+				System.out.println("Sign Up failed - Emails Already exists");
+				Toast.makeText(this, "Sign Up failed - Emails Already exists",
+						Toast.LENGTH_SHORT).show();
+				return;
+			}
+
+			Intent intent = new Intent(this, HomePageActivity.class);
+			startActivity(intent);
+		});
 	}
 
 	public boolean isFormValidated()
@@ -57,11 +78,4 @@ public class SignUpActivity extends AppCompatActivity {
 
 		return true;
 	}
-
-	public int signUpUser()
-	{
-		return 1;
-	}
-
-
 }

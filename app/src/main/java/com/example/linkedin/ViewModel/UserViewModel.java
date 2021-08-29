@@ -1,0 +1,35 @@
+package com.example.linkedin.ViewModel;
+
+
+import java.util.List;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.ViewModel;
+
+import com.example.linkedin.Model.Certification;
+import com.example.linkedin.Model.User;
+import com.example.linkedin.Repository.UserRepository;
+
+
+public class UserViewModel extends ViewModel {
+
+	private UserRepository userRepository;
+	private MutableLiveData<String> mutableLiveData;
+
+	public UserViewModel(){
+		userRepository = new UserRepository();
+	}
+
+	public MutableLiveData<String> getUserJWT(User user) {
+		mutableLiveData = userRepository.getUserJWT(user);
+
+		return mutableLiveData;
+	}
+
+	public MutableLiveData<String> signUp(User user) {
+		mutableLiveData = userRepository.signUp(user);
+
+		return mutableLiveData;
+	}
+
+}

@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">LinkedIn</string>
+    <string name="preference_file">prefFile</string>
+    <string name="JWT">JWT</string>
 </resources>
