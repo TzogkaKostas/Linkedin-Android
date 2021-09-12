@@ -8,6 +8,14 @@ public class Experience {
     private boolean scope;
     private Integer userId;
 
+
+    public Experience(String title, String company, String startDate, String endDate) {
+        this.title = title;
+        this.company = company;
+        this.startDate = startDate;
+        this.endDate = endDate;
+    }
+
     public String getTitle() {
         return title;
     }

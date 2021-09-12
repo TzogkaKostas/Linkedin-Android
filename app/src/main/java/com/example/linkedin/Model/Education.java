@@ -9,6 +9,14 @@ public class Education {
     private boolean scope;
     private Integer userId;
 
+    public Education(String school, String degree, String field, String startDate, String endDate) {
+        this.school = school;
+        this.degree = degree;
+        this.field = field;
+        this.startDate = startDate;
+        this.endDate = endDate;
+    }
+
     public String getSchool() {
         return school;
     }

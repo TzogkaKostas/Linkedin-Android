@@ -7,7 +7,16 @@ public class User {
     private String surname;
     private String phoneNumber;
     private String workingPosition;
-    private Double workingPlace;
+    private String workingPlace;
+    private Integer multimediaId;
+
+    public Integer getMultimediaId() {
+        return multimediaId;
+    }
+
+    public void setMultimediaId(Integer multimediaId) {
+        this.multimediaId = multimediaId;
+    }
 
     public String getUsername() {
         return username;
@@ -57,15 +66,23 @@ public class User {
         this.workingPosition = workingPosition;
     }
 
-    public Double getWorkingPlace() {
+    public String getWorkingPlace() {
         return workingPlace;
     }
 
-    public void setWorkingPlace(Double workingPlace) {
+    public void setWorkingPlace(String workingPlace) {
         this.workingPlace = workingPlace;
     }
 
     public User() {
+    }
+
+    public User(String name, String surname, String workingPosition, String workingPlace, Integer multimediaId) {
+        this.name = name;
+        this.surname = surname;
+        this.workingPosition = workingPosition;
+        this.workingPlace = workingPlace;
+        this.multimediaId = multimediaId;
     }
 
     public User(String username, String password) {

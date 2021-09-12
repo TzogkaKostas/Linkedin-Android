@@ -8,14 +8,11 @@ public class Certification {
     private boolean scope;
     private Integer userId;
 
-    public Certification(String name, String organization, String issueDate, String expirationDate,
-                         boolean scope, Integer userId) {
+    public Certification(String name, String organization, String issueDate, String expirationDate) {
         this.name = name;
         this.organization = organization;
         this.issueDate = issueDate;
         this.expirationDate = expirationDate;
-        this.scope = scope;
-        this.userId = userId;
     }
 
     public Certification() {

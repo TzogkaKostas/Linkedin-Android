@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/itemRelativeLayout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:focusable="true"
+    android:clickable="true"
+    android:background="@drawable/text_lines"
+    android:layout_margin="10dp" >
+
+    <TextView
+        android:id="@+id/field1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="10dp"
+        android:textColor="@android:color/black"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:maxLines="3"
+        android:layout_marginEnd="10dp" />
+
+    <TextView
+        android:id="@+id/field2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/field1"
+        android:layout_marginTop="20dp"
+        android:layout_marginRight="10dp"
+        android:textColor="@android:color/black"
+        android:textSize="20sp"
+        android:maxLines="3"
+        android:layout_marginEnd="10dp" />
+
+    <TextView
+        android:id="@+id/itemStartDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/field2"
+        android:layout_marginTop="20dp"
+        android:layout_marginRight="10dp"
+        android:textColor="@android:color/black"
+        android:textSize="20sp"
+        android:maxLines="3"
+        android:layout_marginEnd="10dp" />
+
+    <TextView
+        android:id="@+id/itemEndDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_toRightOf="@id/itemStartDate"
+        android:layout_alignTop="@id/itemStartDate"
+        android:textColor="@android:color/black"
+        android:textSize="20sp"
+        android:maxLines="3"
+        android:layout_toEndOf="@id/itemStartDate" />
+
+</RelativeLayout>
