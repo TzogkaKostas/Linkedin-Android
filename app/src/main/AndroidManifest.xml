@@ -16,10 +16,11 @@
         tools:targetApi="m">
         <activity android:name=".SignUpActivity" />
         <activity android:name=".HomePageActivity" />
-        <activity android:name=".PersonalActivity" />
-<!--        <activity android:name=".MainActivity" />-->
+        <activity android:name=".EditPersonalItemActivity" />
+<!--        <activity android:name=".PersonalActivity" />-->
+        <activity android:name=".MainActivity" />
 
-        <activity android:name=".MainActivity">
+        <activity android:name=".PersonalActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

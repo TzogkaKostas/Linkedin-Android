@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".EditPersonalItemActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <EditText
+            android:id="@+id/editField"
+            android:layout_width="375dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="16dp"
+            android:ems="10"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/editField2" />
+
+        <Button
+            android:id="@+id/deleteEditItemButton"
+            android:layout_width="158dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="216dp"
+            android:onClick="onClickDeleteButton"
+            android:text="Delete"
+            app:backgroundTint="#B22828"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.063"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/editEndDate" />
+
+        <Button
+            android:id="@+id/backEditItemButton"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="73dp"
+            android:layout_height="34dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginRight="16dp"
+            android:onClick="onClickDeleteButton"
+            android:text="Back"
+            android:textAllCaps="false"
+            android:textColor="#2867B2"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            app:backgroundTint="#FFFFFF"
+            app:iconTint="#2867B2"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/editItemHeaderName"
+            android:layout_width="301dp"
+            android:layout_height="53dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginLeft="16dp"
+            android:text="Personal Item"
+            android:textColor="#000000"
+            android:textSize="34sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@+id/backEditItemButton"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/backEditItemButton" />
+
+        <EditText
+            android:id="@+id/editField2"
+            android:layout_width="375dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="16dp"
+            android:ems="10"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/editItemHeaderName" />
+
+        <EditText
+            android:id="@+id/editStartDate"
+            android:layout_width="375dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="16dp"
+            android:ems="10"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/editField" />
+
+        <EditText
+            android:id="@+id/editEndDate"
+            android:layout_width="375dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="16dp"
+            android:ems="10"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/editStartDate" />
+
+        <Button
+            android:id="@+id/editItemEditButton"
+            android:layout_width="158dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="216dp"
+            android:onClick="onClickEditButton"
+            android:text="Edit"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.746"
+            app:layout_constraintStart_toEndOf="@+id/deleteEditItemButton"
+            app:layout_constraintTop_toBottomOf="@+id/editEndDate" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

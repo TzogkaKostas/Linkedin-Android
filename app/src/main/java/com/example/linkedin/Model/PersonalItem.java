@@ -1,6 +1,10 @@
 package com.example.linkedin.Model;
 
-public class PersonalItem {
+import android.os.Parcelable;
+
+import java.io.Serializable;
+
+public class PersonalItem implements Serializable {
 	public static final int profileType = 0;
 	public static final int headerType = 1;
 	public static final int experienceType = 2;
@@ -33,8 +37,67 @@ public class PersonalItem {
 		this.itemType = headerType;
 	}
 
+	public Certification getCertification() {
+		return certification;
+	}
+
+	public void setCertification(Certification certification) {
+		this.certification = certification;
+	}
+
+	public Education getEducation() {
+		return education;
+	}
+
+	public void setEducation(Education education) {
+		this.education = education;
+	}
+
+	public Experience getExperience() {
+		return experience;
+	}
+
+	public void setExperience(Experience experience) {
+		this.experience = experience;
+	}
+
 	public PersonalItem() {
 		this.itemType = profileType;
+	}
+
+	public PersonalItem(Integer personalItemId, Integer userId, Integer itemType) {
+		switch (itemType) {
+			case experienceType:
+				experience = new Experience(personalItemId, userId);
+				break;
+			case educationType:
+				education = new Education(personalItemId, userId);
+				break;
+			case certificationType:
+				certification = new Certification(personalItemId, userId);
+				break;
+		}
+		this.itemType = itemType;
+	}
+
+
+	public Integer getItemType() {
+		return itemType;
+	}
+	public String getItemTypeAsString() {
+		switch (itemType) {
+			case experienceType:
+				return "Experience";
+			case educationType:
+				return "Education";
+			case certificationType:
+				return "Certification";
+			default:
+				return "";
+		}
+	}
+	public void setItemType(Integer itemType) {
+		this.itemType = itemType;
 	}
 
 	public boolean isHeaderType() {
@@ -48,6 +111,30 @@ public class PersonalItem {
 	public String getHeader()
 	{
 		return header;
+	}
+
+	public Integer getUserId() {
+		switch (itemType) {
+			case experienceType:
+				return experience.getUserId();
+			case educationType:
+				return education.getUserId();
+			case certificationType:
+				return certification.getUserId();
+		}
+		return -1;
+	}
+
+	public Integer getPersonItemId() {
+		switch (itemType) {
+			case experienceType:
+				return experience.getExperienceId();
+			case educationType:
+				return education.getEducationId();
+			case certificationType:
+				return certification.getCertificationId();
+		}
+		return -1;
 	}
 
 	public String getField() {
@@ -99,6 +186,62 @@ public class PersonalItem {
 				return certification.getExpirationDate();
 			default:
 				return "";
+		}
+	}
+
+	public void setField(String field) {
+		switch (itemType) {
+			case experienceType:
+				experience.setCompany(field);
+				return;
+			case educationType:
+				education.setSchool(field);
+				return;
+			case certificationType:
+				certification.setName(field);
+				return;
+		}
+	}
+
+	public void setField2(String field2) {
+		switch (itemType) {
+			case experienceType:
+				experience.setTitle(field2);
+				return;
+			case educationType:
+				education.setSchool(field2);
+				return;
+			case certificationType:
+				certification.setOrganization(field2);
+				return;
+		}
+	}
+
+	public void setStartDate(String startDate) {
+		switch (itemType) {
+			case experienceType:
+				experience.setStartDate(startDate);
+				return;
+			case educationType:
+				education.setStartDate(startDate);
+				return;
+			case certificationType:
+				certification.setIssueDate(startDate);
+				return;
+		}
+	}
+
+	public void setEndDate(String endDate) {
+		switch (itemType) {
+			case experienceType:
+				experience.setEndDate(endDate);
+				return;
+			case educationType:
+				education.setEndDate(endDate);
+				return;
+			case certificationType:
+				certification.setExpirationDate(endDate);
+				return;
 		}
 	}
 

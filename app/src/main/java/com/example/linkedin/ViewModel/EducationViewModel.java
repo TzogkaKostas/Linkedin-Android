@@ -4,25 +4,34 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.example.linkedin.Model.Certification;
-import com.example.linkedin.Repository.CertificationRepository;
+import com.example.linkedin.Model.Education;
+import com.example.linkedin.Repository.EducationRepository;
+
+import java.util.List;
 
 public class EducationViewModel extends ViewModel {
 
-	private CertificationRepository certificationRepository;
-	private MutableLiveData<Certification> mutableLiveData;
+	private EducationRepository educationRepository;
+	private MutableLiveData<List<Education>> educations;
+	private MutableLiveData<String> saveResponse;
 
 	public EducationViewModel(){
-		certificationRepository = new CertificationRepository();
+		educationRepository = new EducationRepository();
 	}
 
-	public Certification getCertification() {
-//		if (mutableLiveData == null)
-		{
-			return certificationRepository.requestCertification();
-//			mutableLiveData.setValue(certificationRepository.requestCertification());
-		}
+	public MutableLiveData<List<Education>> getEducations(Integer usedId) {
+		educations = educationRepository.requestEducations(usedId);
+		return educations;
+	}
 
-//		return mutableLiveData;
+	public MutableLiveData<String> saveEducation(Education education) {
+		saveResponse = educationRepository.saveEducation(education);
+		return saveResponse;
+	}
+
+	public MutableLiveData<String> updateEducation(Education education) {
+		saveResponse = educationRepository.updateEducation(education);
+		return saveResponse;
 	}
 
 }

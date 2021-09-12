@@ -1,6 +1,9 @@
 package com.example.linkedin.Model;
 
-public class Certification {
+import java.io.Serializable;
+
+public class Certification implements Serializable {
+    private Integer certificationId;
     private String name;
     private String organization;
     private String issueDate;
@@ -8,11 +11,41 @@ public class Certification {
     private boolean scope;
     private Integer userId;
 
+    public Integer getCertificationId() {
+        return certificationId;
+    }
+
+    public void setCertificationId(Integer certificationId) {
+        this.certificationId = certificationId;
+    }
+
+    public Certification(Integer certificationId, Integer userId) {
+        this.certificationId = certificationId;
+        this.userId = userId;
+    }
+
     public Certification(String name, String organization, String issueDate, String expirationDate) {
         this.name = name;
         this.organization = organization;
         this.issueDate = issueDate;
         this.expirationDate = expirationDate;
+    }
+
+    public Certification(Integer certificationId, String name, String organization, String issueDate, String expirationDate, Integer userId) {
+        this.certificationId = certificationId;
+        this.name = name;
+        this.organization = organization;
+        this.issueDate = issueDate;
+        this.expirationDate = expirationDate;
+        this.userId = userId;
+    }
+
+    public Certification(String name, String organization, String issueDate, String expirationDate, Integer userId) {
+        this.name = name;
+        this.organization = organization;
+        this.issueDate = issueDate;
+        this.expirationDate = expirationDate;
+        this.userId = userId;
     }
 
     public Certification() {

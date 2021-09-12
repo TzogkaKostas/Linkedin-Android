@@ -1,8 +1,11 @@
 package com.example.linkedin;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.MutableLiveData;
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -13,6 +16,9 @@ import com.example.linkedin.Model.Education;
 import com.example.linkedin.Model.Experience;
 import com.example.linkedin.Model.PersonalItem;
 import com.example.linkedin.Model.User;
+import com.example.linkedin.ViewModel.CertificationViewModel;
+import com.example.linkedin.ViewModel.EducationViewModel;
+import com.example.linkedin.ViewModel.ExperienceViewModel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -48,33 +54,67 @@ public class PersonalActivity extends AppCompatActivity {
 		PersonalItem personalItem = new PersonalItem();
 		personalItems.add(personalItem);
 
-		personalItem = new PersonalItem("Experience");
-		personalItems.add(personalItem);
+		prepareExperiences();
 
-		for(int i = 0; i < 5; i++) {
-			personalItem = new PersonalItem(new Experience("exp" + i,
-					"org" + i, "11", "12"));
-			personalItems.add(personalItem);
-		}
+		prepareEducations();
 
-		personalItem = new PersonalItem("Education");
-		personalItems.add(personalItem);
-
-		for(int i = 0; i < 5; i++) {
-			personalItem = new PersonalItem(new Education("educ" + i,
-					"org" + i, "f1" + i, "21", "22"));
-			personalItems.add(personalItem);
-		}
-
-		personalItem = new PersonalItem("Certification");
-		personalItems.add(personalItem);
-
-		for(int i = 0; i < 5; i++) {
-			personalItem = new PersonalItem(new Certification("cert" + i,
-					"org" + i, "31", "32"));
-			personalItems.add(personalItem);
-		}
+		prepareCertifications();
 
 		recyclerViewPersonalItemAdapter.notifyDataSetChanged();
+	}
+
+	private void prepareExperiences() {
+		ExperienceViewModel experienceViewModel = new ExperienceViewModel();
+
+		MutableLiveData<List<Experience>> mutableLiveData =
+				experienceViewModel.getExperiences(getMyUserId());
+
+		mutableLiveData.observeForever( experiences -> {
+			personalItems.add(new PersonalItem("Experience"));
+
+			for (Experience experience : experiences) {
+				System.out.println(experience);
+				personalItems.add(new PersonalItem(experience));
+			}
+
+		});
+	}
+
+	private void prepareEducations() {
+		EducationViewModel educationViewModel = new EducationViewModel();
+
+		MutableLiveData<List<Education>> mutableLiveData =
+				educationViewModel.getEducations(getMyUserId());
+
+		mutableLiveData.observeForever( educations -> {
+			personalItems.add(new PersonalItem("Education"));
+
+			for (Education education : educations) {
+				System.out.println(education);
+				personalItems.add(new PersonalItem(education));
+			}
+
+		});
+	}
+
+	private void prepareCertifications() {
+		CertificationViewModel certificationViewModel = new CertificationViewModel();
+
+		MutableLiveData<List<Certification>> mutableLiveData =
+				certificationViewModel.getCertifications(getMyUserId());
+
+		mutableLiveData.observeForever( certifications -> {
+			personalItems.add(new PersonalItem("Certification"));
+			for (Certification certification : certifications) {
+				System.out.println(certification);
+				personalItems.add(new PersonalItem(certification));
+			}
+
+		});
+	}
+
+	private Integer getMyUserId()
+	{
+		return 1;
 	}
 }

@@ -1,16 +1,50 @@
 package com.example.linkedin.RestAPI;
 
 import com.example.linkedin.Model.Certification;
+import com.example.linkedin.Model.Education;
+import com.example.linkedin.Model.Experience;
 import com.example.linkedin.Model.User;
 
+import java.util.List;
+import java.util.SplittableRandom;
+
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.GET;
+import retrofit2.http.PATCH;
 import retrofit2.http.POST;
+import retrofit2.http.Path;
 
 public interface RestApi {
-	@GET("user/certification")
-	Call<Certification> getCertification();
+	@GET("user/{userId}/experiences")
+	Call<List<Experience>> getExperiences(@Path("userId") Integer userId);
+
+	@GET("user/{userId}/educations")
+	Call<List<Education>> getEducations(@Path("userId") Integer userId);
+
+	@GET("user/{userId}/certifications")
+	Call<List<Certification>> getCertifications(@Path("userId") Integer userId);
+
+	@POST("user/certification")
+	Call<ResponseBody> saveCertification(@Body Certification certification);
+
+	@POST("user/education")
+	Call<ResponseBody> saveEducation(@Body Education education);
+
+	@POST("user/experience")
+	Call<ResponseBody> saveExperience(@Body Experience experience);
+
+	@PATCH("user/certification")
+	Call<ResponseBody> updateCertification(@Body Certification certification);
+
+	@PATCH("user/education")
+	Call<ResponseBody> updateEducation(@Body Education education);
+
+	@PATCH("user/experience")
+	Call<ResponseBody> updateExperience(@Body Experience experience);
+
+
 
 	@POST("user/sign-up")
 	Call<Void> signUp(@Body User user);

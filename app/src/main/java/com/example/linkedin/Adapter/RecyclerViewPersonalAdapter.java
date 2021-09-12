@@ -1,9 +1,12 @@
 package com.example.linkedin.Adapter;
 
+import android.content.Intent;
 import android.net.Uri;
+import android.os.Parcelable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -11,11 +14,14 @@ import android.widget.Toast;
 
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.linkedin.EditPersonalItemActivity;
 import com.example.linkedin.Model.PersonalItem;
 import com.example.linkedin.Model.User;
+import com.example.linkedin.PersonalActivity;
 import com.example.linkedin.R;
 import com.squareup.picasso.Picasso;
 
+import java.io.Serializable;
 import java.util.List;
 
 public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
@@ -56,6 +62,13 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 		if (holder instanceof HeaderViewHolder) {
 			HeaderViewHolder headerViewHolder = (HeaderViewHolder) holder;
 			headerViewHolder.header.setText(personalItem.getHeader());
+			headerViewHolder.headerButton.setOnClickListener(new View.OnClickListener() {
+				@Override
+				public void onClick(View view) {
+					Toast.makeText(view.getContext(), "click on headerButton: " +
+									personalItem.getItemType(), Toast.LENGTH_LONG).show();
+				}
+			});
 			return;
 		}
 
@@ -63,21 +76,7 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 			ProfileViewHolder profileViewHolder = (ProfileViewHolder) holder;
 			profileViewHolder.working.setText(user.getWorkingPosition() + " at " + user.getWorkingPlace());
 
-//			String imageUri = "https://10.0.2.2:8181/user/image/4.jpg";
-			String imageUri = "http://10.0.2.2:8080/user/image/4.jpg";
-//			Picasso.with(profileViewHolder.image.getContext()).load(imageUri).into(profileViewHolder.image);
-
-			Picasso.Builder builder = new Picasso.Builder(profileViewHolder.image.getContext());
-			builder.listener(new Picasso.Listener()
-			{
-				@Override
-				public void onImageLoadFailed(Picasso picasso, Uri uri, Exception exception)
-				{
-					exception.printStackTrace();
-					System.out.println(uri);
-				}
-			});
-			builder.build().load(imageUri).into(profileViewHolder.image);
+			loadProfileImage(profileViewHolder);
 
 			return;
 		}
@@ -94,9 +93,33 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 			public void onClick(View view) {
 				Toast.makeText(view.getContext(), "click on item: " + personalItem.getField(),
 						Toast.LENGTH_LONG).show();
+
+				Intent intent = new Intent(view.getContext(), EditPersonalItemActivity.class);
+				intent.putExtra("personalItem", (Serializable) personalItem);
+				view.getContext().startActivity(intent);
 			}
 		});
 	}
+
+
+	private void loadProfileImage(ProfileViewHolder profileViewHolder) {
+		//			String imageUri = "https://10.0.2.2:8181/user/image/1";
+		String imageUri = "http://10.0.2.2:8080/user/image/1";
+		Picasso.get().load(imageUri).into(profileViewHolder.image);
+
+//			Picasso.Builder builder = new Picasso.Builder(profileViewHolder.image.getContext());
+//			builder.listener(new Picasso.Listener()
+//			{
+//				@Override
+//				public void onImageLoadFailed(Picasso picasso, Uri uri, Exception exception)
+//				{
+//					exception.printStackTrace();
+//					System.out.println(uri);
+//				}
+//			});
+//			builder.build().load(imageUri).into(profileViewHolder.image);
+	}
+
 
 	@Override
 	public int getItemCount() {
@@ -143,10 +166,12 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 	class HeaderViewHolder extends RecyclerView.ViewHolder{
 
 		public TextView header;
+		public Button headerButton;
 
 		public HeaderViewHolder(View itemView) {
 			super(itemView);
 			header = itemView.findViewById(R.id.itemHeader);
+			headerButton = itemView.findViewById(R.id.headerButton);
 		}
 	}
 

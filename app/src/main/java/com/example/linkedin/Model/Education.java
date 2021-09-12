@@ -1,6 +1,9 @@
 package com.example.linkedin.Model;
 
-public class Education {
+import java.io.Serializable;
+
+public class Education implements Serializable {
+    private Integer educationId;
     private String school;
     private String degree;
     private String field;
@@ -9,12 +12,25 @@ public class Education {
     private boolean scope;
     private Integer userId;
 
+    public Education(Integer educationId, Integer userId) {
+        this.educationId = educationId;
+        this.userId = userId;
+    }
+
     public Education(String school, String degree, String field, String startDate, String endDate) {
         this.school = school;
         this.degree = degree;
         this.field = field;
         this.startDate = startDate;
         this.endDate = endDate;
+    }
+
+    public Integer getEducationId() {
+        return educationId;
+    }
+
+    public void setEducationId(Integer educationId) {
+        this.educationId = educationId;
     }
 
     public String getSchool() {
