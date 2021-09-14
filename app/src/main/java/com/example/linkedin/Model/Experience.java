@@ -16,6 +16,10 @@ public class Experience implements Serializable {
         this.userId = userId;
     }
 
+    public Experience(Integer userId) {
+        this.userId = userId;
+    }
+
     public Experience(String title, String company, String startDate, String endDate) {
         this.title = title;
         this.company = company;

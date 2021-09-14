@@ -24,6 +24,10 @@ public class Certification implements Serializable {
         this.userId = userId;
     }
 
+    public Certification(Integer userId) {
+        this.userId = userId;
+    }
+
     public Certification(String name, String organization, String issueDate, String expirationDate) {
         this.name = name;
         this.organization = organization;

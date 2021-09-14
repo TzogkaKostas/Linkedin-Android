@@ -17,6 +17,8 @@
         <activity android:name=".SignUpActivity" />
         <activity android:name=".HomePageActivity" />
         <activity android:name=".EditPersonalItemActivity" />
+        <activity android:name=".AddPersonalItemActivity" />
+
 <!--        <activity android:name=".PersonalActivity" />-->
         <activity android:name=".MainActivity" />
 

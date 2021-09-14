@@ -34,4 +34,9 @@ public class CertificationViewModel extends ViewModel {
 		return saveResponse;
 	}
 
+	public MutableLiveData<String> deleteCertification(Integer certificationId) {
+		saveResponse = certificationRepository.deleteCertification(certificationId);
+		return saveResponse;
+	}
+
 }

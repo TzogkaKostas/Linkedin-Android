@@ -116,4 +116,33 @@ public class CertificationRepository {
 		return saveResponse;
 	}
 
+	public MutableLiveData<String> deleteCertification(Integer certificationId) {
+
+		RestApi apiService = RestClient.getClient().create(RestApi.class);
+
+		apiService.deleteCertification(certificationId).enqueue(new Callback<ResponseBody>() {
+			@Override
+			public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+				if (response.isSuccessful()) {
+					saveResponse.setValue("OK");
+				}
+				else {
+					saveResponse.setValue("NOK");
+					try {
+						System.out.println(response.errorBody().string());
+					} catch (IOException e) {
+						e.printStackTrace();
+					}
+				}
+			}
+
+			@Override
+			public void onFailure(Call<ResponseBody> call, Throwable t) {
+				System.out.println("failure: " + t.getMessage());
+			}
+		});
+
+		return saveResponse;
+	}
+
 }

@@ -15,11 +15,9 @@ import com.example.linkedin.Model.Certification;
 import com.example.linkedin.Model.Education;
 import com.example.linkedin.Model.Experience;
 import com.example.linkedin.Model.PersonalItem;
-import com.example.linkedin.Model.User;
 import com.example.linkedin.ViewModel.CertificationViewModel;
 import com.example.linkedin.ViewModel.EducationViewModel;
 import com.example.linkedin.ViewModel.ExperienceViewModel;
-import com.example.linkedin.ViewModel.UserViewModel;
 
 public class EditPersonalItemActivity extends AppCompatActivity {
 	public static final int profileType = 0;
@@ -39,8 +37,6 @@ public class EditPersonalItemActivity extends AppCompatActivity {
 
 		personalItem = (PersonalItem) getIntent().getSerializableExtra("personalItem");
 
-		System.out.println(personalItem);
-
 		deleteButton = findViewById(R.id.deleteEditItemButton);
 		editButton = findViewById(R.id.editItemEditButton);
 		backButton = findViewById(R.id.backEditItemButton);
@@ -59,8 +55,12 @@ public class EditPersonalItemActivity extends AppCompatActivity {
 	public void onClickDeleteButton(View view) {
 		Toast.makeText(view.getContext(), "click delete", Toast.LENGTH_LONG).show();
 
-		Intent intent = new Intent(this, PersonalActivity.class);
-		startActivity(intent);
+		if (personalItem.getItemType() == experienceType)
+			deleteExperience(personalItem.getExperience().getExperienceId());
+		else if (personalItem.getItemType() == educationType)
+			deleteEducation(personalItem.getEducation().getEducationId());
+		else if (personalItem.getItemType() == certificationType)
+			deleteCertification(personalItem.getCertification().getCertificationId());
 	}
 
 	public void onClickEditButton(View view) {
@@ -68,14 +68,21 @@ public class EditPersonalItemActivity extends AppCompatActivity {
 		PersonalItem personalItem = getUpdatedPersonalItem();
 
 		if (personalItem.getItemType() == experienceType)
-			saveExperience(personalItem.getExperience());
+			updateExperience(personalItem.getExperience());
 		else if (personalItem.getItemType() == educationType)
-			saveEducation(personalItem.getEducation());
+			updateEducation(personalItem.getEducation());
 		else if (personalItem.getItemType() == certificationType)
-			saveCertification(personalItem.getCertification());
+			updateCertification(personalItem.getCertification());
 	}
 
-	private void saveEducation(Education education) {
+	public void onClickEditBackButton(View view) {
+		Toast.makeText(view.getContext(), "click back", Toast.LENGTH_LONG).show();
+
+		Intent intent = new Intent(this, PersonalActivity.class);
+		startActivity(intent);
+	}
+
+	private void updateEducation(Education education) {
 		EducationViewModel educationViewModel = new EducationViewModel();
 
 		MutableLiveData<String> saveResponse =
@@ -94,11 +101,47 @@ public class EditPersonalItemActivity extends AppCompatActivity {
 		});
 	}
 
-	private void saveExperience(Experience experience) {
+	private void updateExperience(Experience experience) {
 		ExperienceViewModel experienceViewModel = new ExperienceViewModel();
 
 		MutableLiveData<String> saveResponse =
 				experienceViewModel.updateExperience(experience);
+
+		saveResponse.observeForever( response -> {
+			if (response.equals("OK")) {
+				System.out.println("save successfully!");
+				Toast.makeText(this, "save successfully", Toast.LENGTH_LONG).show();
+			}
+			else {
+				System.out.println("save failed");
+				Toast.makeText(this, "save failed...", Toast.LENGTH_LONG).show();
+			}
+		});
+	}
+
+	private void updateCertification(Certification certification) {
+		CertificationViewModel certificationViewModel = new CertificationViewModel();
+
+		MutableLiveData<String> saveResponse =
+				certificationViewModel.updateCertification(certification);
+
+		saveResponse.observeForever( response -> {
+			if (response.equals("OK")) {
+				System.out.println("save successfully!");
+				Toast.makeText(this, "save successfully", Toast.LENGTH_LONG).show();
+			}
+			else {
+				System.out.println("save failed");
+				Toast.makeText(this, "save failed...", Toast.LENGTH_LONG).show();
+			}
+		});
+	}
+
+	private void deleteEducation(Integer educationId) {
+		EducationViewModel educationViewModel = new EducationViewModel();
+
+		MutableLiveData<String> saveResponse =
+				educationViewModel.deleteEducation(educationId);
 
 		saveResponse.observeForever( response -> {
 			if (response.equals("OK")) {
@@ -113,17 +156,34 @@ public class EditPersonalItemActivity extends AppCompatActivity {
 		});
 	}
 
-	private void saveCertification(Certification certification) {
-		CertificationViewModel certificationViewModel = new CertificationViewModel();
+	private void deleteExperience(Integer experienceId) {
+		ExperienceViewModel experienceViewModel = new ExperienceViewModel();
 
 		MutableLiveData<String> saveResponse =
-				certificationViewModel.updateCertification(certification);
+				experienceViewModel.deleteExperience(experienceId);
 
 		saveResponse.observeForever( response -> {
 			if (response.equals("OK")) {
 				System.out.println("save successfully!");
 				Toast.makeText(this, "save successfully", Toast.LENGTH_LONG).show();
+			}
+			else {
+				System.out.println("save failed");
+				Toast.makeText(this, "save failed...", Toast.LENGTH_LONG).show();
+			}
+		});
+	}
 
+	private void deleteCertification(Integer certificationId) {
+		CertificationViewModel certificationViewModel = new CertificationViewModel();
+
+		MutableLiveData<String> saveResponse =
+				certificationViewModel.deleteCertification(certificationId);
+
+		saveResponse.observeForever( response -> {
+			if (response.equals("OK")) {
+				System.out.println("save successfully!");
+				Toast.makeText(this, "save successfully", Toast.LENGTH_LONG).show();
 			}
 			else {
 				System.out.println("save failed");

@@ -2,6 +2,7 @@ package com.example.linkedin;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,6 +21,7 @@ import com.example.linkedin.ViewModel.CertificationViewModel;
 import com.example.linkedin.ViewModel.EducationViewModel;
 import com.example.linkedin.ViewModel.ExperienceViewModel;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,9 +39,7 @@ public class PersonalActivity extends AppCompatActivity {
 		recyclerView = (RecyclerView)findViewById(R.id.recycleView);
 
 		recyclerViewPersonalItemAdapter =
-				new RecyclerViewPersonalAdapter(personalItems,
-						new User("kostas", "tzogka",
-								"engineer", "mellon", 4));
+				new RecyclerViewPersonalAdapter(personalItems, getMyUser());
 		recyclerView.setHasFixedSize(true);
 		RecyclerView.LayoutManager layoutManager = new LinearLayoutManager(getApplicationContext());
 		recyclerView.setLayoutManager(layoutManager);
@@ -111,6 +111,11 @@ public class PersonalActivity extends AppCompatActivity {
 			}
 
 		});
+	}
+
+	private User getMyUser() {
+		return new User("kostas", "tzogka",
+				"engineer", "mellon", 4);
 	}
 
 	private Integer getMyUserId()

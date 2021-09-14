@@ -14,7 +14,9 @@ import android.widget.Toast;
 
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.linkedin.AddPersonalItemActivity;
 import com.example.linkedin.EditPersonalItemActivity;
+import com.example.linkedin.HomePageActivity;
 import com.example.linkedin.Model.PersonalItem;
 import com.example.linkedin.Model.User;
 import com.example.linkedin.PersonalActivity;
@@ -65,8 +67,9 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 			headerViewHolder.headerButton.setOnClickListener(new View.OnClickListener() {
 				@Override
 				public void onClick(View view) {
-					Toast.makeText(view.getContext(), "click on headerButton: " +
-									personalItem.getItemType(), Toast.LENGTH_LONG).show();
+					Intent intent = new Intent(view.getContext(), AddPersonalItemActivity.class);
+					intent.putExtra("personalItem", (Serializable) personalItem);
+					view.getContext().startActivity(intent);
 				}
 			});
 			return;
@@ -75,6 +78,14 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 		if (holder instanceof ProfileViewHolder) {
 			ProfileViewHolder profileViewHolder = (ProfileViewHolder) holder;
 			profileViewHolder.working.setText(user.getWorkingPosition() + " at " + user.getWorkingPlace());
+
+			profileViewHolder.backButton.setOnClickListener(new View.OnClickListener() {
+				@Override
+				public void onClick(View view) {
+					Intent intent = new Intent(view.getContext(), HomePageActivity.class);
+					view.getContext().startActivity(intent);
+				}
+			});
 
 			loadProfileImage(profileViewHolder);
 
@@ -179,11 +190,13 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 
 		public TextView working;
 		public ImageView image;
+		public Button backButton;
 
 		public ProfileViewHolder(View itemView) {
 			super(itemView);
 			working = itemView.findViewById(R.id.personalWorking);
 			image = itemView.findViewById(R.id.personalImage);
+			backButton = itemView.findViewById(R.id.profileBackButton);
 		}
 	}
 

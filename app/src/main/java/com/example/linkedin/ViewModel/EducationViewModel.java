@@ -34,4 +34,9 @@ public class EducationViewModel extends ViewModel {
 		return saveResponse;
 	}
 
+	public MutableLiveData<String> deleteEducation(Integer educationId) {
+		saveResponse = educationRepository.deleteEducation(educationId);
+		return saveResponse;
+	}
+
 }

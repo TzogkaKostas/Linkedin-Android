@@ -35,4 +35,9 @@ public class ExperienceViewModel extends ViewModel {
 		return saveResponse;
 	}
 
+	public MutableLiveData<String> deleteExperience(Integer experienceId) {
+		saveResponse = experienceRepository.deleteExperience(experienceId);
+		return saveResponse;
+	}
+
 }

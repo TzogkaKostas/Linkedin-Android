@@ -11,11 +11,26 @@ public class PersonalItem implements Serializable {
 	public static final int educationType = 3;
 	public static final int certificationType = 4;
 
+	@Override
+	public String toString() {
+		return "PersonalItem{" +
+				"certification=" + certification +
+				", education=" + education +
+				", experience=" + experience +
+				", header='" + header + '\'' +
+				", itemType=" + itemType +
+				'}';
+	}
+
 	Certification certification;
 	Education education;
 	Experience experience;
 	String header;
 	Integer itemType;
+
+	public void setHeader(String header) {
+		this.header = header;
+	}
 
 	public PersonalItem(Certification certification) {
 		this.certification = certification;
@@ -65,6 +80,21 @@ public class PersonalItem implements Serializable {
 		this.itemType = profileType;
 	}
 
+	public PersonalItem(Integer userId, Integer itemType) {
+		switch (itemType) {
+			case experienceType:
+				experience = new Experience(userId);
+				break;
+			case educationType:
+				education = new Education(userId);
+				break;
+			case certificationType:
+				certification = new Certification(userId);
+				break;
+		}
+		this.itemType = itemType;
+	}
+
 	public PersonalItem(Integer personalItemId, Integer userId, Integer itemType) {
 		switch (itemType) {
 			case experienceType:
@@ -84,6 +114,7 @@ public class PersonalItem implements Serializable {
 	public Integer getItemType() {
 		return itemType;
 	}
+
 	public String getItemTypeAsString() {
 		switch (itemType) {
 			case experienceType:
@@ -96,6 +127,46 @@ public class PersonalItem implements Serializable {
 				return "";
 		}
 	}
+
+	public Integer getItemHeaderAsType() {
+		switch (header) {
+			case "Experience":
+				return experienceType;
+			case "Education":
+				return educationType;
+			case "Certification":
+				return certificationType;
+		}
+
+		return -1;
+	}
+
+	public String getItemFieldAsString() {
+		switch (header) {
+			case "Experience":
+				return "Title";
+			case "Education":
+				return "School";
+			case "Certification":
+				return "Name";
+		}
+
+		return "";
+	}
+
+	public String getItemField2AsString() {
+		switch (header) {
+			case "Experience":
+				return "Company";
+			case "Education":
+				return "Degree";
+			case "Certification":
+				return "Organization";
+		}
+
+		return "";
+	}
+
 	public void setItemType(Integer itemType) {
 		this.itemType = itemType;
 	}
@@ -155,7 +226,7 @@ public class PersonalItem implements Serializable {
 			case experienceType:
 				return experience.getTitle();
 			case educationType:
-				return education.getDegree() + ", " + education.getField();
+				return education.getDegree();
 			case certificationType:
 				return certification.getOrganization();
 			default:
@@ -192,7 +263,7 @@ public class PersonalItem implements Serializable {
 	public void setField(String field) {
 		switch (itemType) {
 			case experienceType:
-				experience.setCompany(field);
+				experience.setTitle(field);
 				return;
 			case educationType:
 				education.setSchool(field);
@@ -206,10 +277,10 @@ public class PersonalItem implements Serializable {
 	public void setField2(String field2) {
 		switch (itemType) {
 			case experienceType:
-				experience.setTitle(field2);
+				experience.setCompany(field2);
 				return;
 			case educationType:
-				education.setSchool(field2);
+				education.setDegree(field2);
 				return;
 			case certificationType:
 				certification.setOrganization(field2);

@@ -11,6 +11,7 @@ import java.util.SplittableRandom;
 import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
+import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.PATCH;
 import retrofit2.http.POST;
@@ -44,6 +45,14 @@ public interface RestApi {
 	@PATCH("user/experience")
 	Call<ResponseBody> updateExperience(@Body Experience experience);
 
+	@DELETE("user/certification/{certificationId}")
+	Call<ResponseBody> deleteCertification(@Path("certificationId") Integer certificationId);
+
+	@DELETE("user/education/{educationId}")
+	Call<ResponseBody> deleteEducation(@Path("educationId") Integer educationId);
+
+	@DELETE("user/experience/{experienceId}")
+	Call<ResponseBody> deleteExperience(@Path("experienceId") Integer experienceId);
 
 
 	@POST("user/sign-up")

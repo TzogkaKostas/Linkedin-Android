@@ -58,6 +58,8 @@ public class EducationRepository {
 
 		RestApi apiService = RestClient.getClient().create(RestApi.class);
 
+		System.out.println("edu" + education.toString());
+
 		apiService.saveEducation(education).enqueue(new Callback<ResponseBody>() {
 			@Override
 			public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
@@ -94,6 +96,34 @@ public class EducationRepository {
 					saveResponse.setValue("OK");
 				}
 				else {
+					saveResponse.setValue("NOK");
+					try {
+						System.out.println(response.errorBody().string());
+					} catch (IOException e) {
+						e.printStackTrace();
+					}
+				}
+			}
+
+			@Override
+			public void onFailure(Call<ResponseBody> call, Throwable t) {
+				System.out.println("failure: " + t.getMessage());
+			}
+		});
+
+		return saveResponse;
+	}
+
+	public MutableLiveData<String> deleteEducation(Integer educationId) {
+
+		RestApi apiService = RestClient.getClient().create(RestApi.class);
+
+		apiService.deleteEducation(educationId).enqueue(new Callback<ResponseBody>() {
+			@Override
+			public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+				if (response.isSuccessful()) {
+					saveResponse.setValue("OK");
+				} else {
 					saveResponse.setValue("NOK");
 					try {
 						System.out.println(response.errorBody().string());

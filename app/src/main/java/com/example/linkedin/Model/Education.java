@@ -17,6 +17,10 @@ public class Education implements Serializable {
         this.userId = userId;
     }
 
+    public Education(Integer userId) {
+        this.userId = userId;
+    }
+
     public Education(String school, String degree, String field, String startDate, String endDate) {
         this.school = school;
         this.degree = degree;
