@@ -40,6 +40,8 @@ public class RestClient {
 
 			OkHttpClient.Builder unsafeOkHttpClient = getUnsafeOkHttpClient();
 
+			userJWT = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJwb3N0bWFuIiwiZXhwIjoxNjMyMjg1NDUzfQ.mVIaL2sTrUdrkXgv0G-rCfaefgZMwht9XwLUkwXjp7Z0u4n51hd4I1yqS8ovbtVNQ3JM-DL_ByMk05k1WhBpCg";
+
 			unsafeOkHttpClient.addInterceptor(new Interceptor() {
 				@Override
 				public Response intercept(Chain chain) throws IOException {

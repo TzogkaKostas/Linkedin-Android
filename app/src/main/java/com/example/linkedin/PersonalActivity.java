@@ -1,6 +1,8 @@
 package com.example.linkedin;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
@@ -20,6 +22,7 @@ import com.example.linkedin.Model.User;
 import com.example.linkedin.ViewModel.CertificationViewModel;
 import com.example.linkedin.ViewModel.EducationViewModel;
 import com.example.linkedin.ViewModel.ExperienceViewModel;
+import com.example.linkedin.ViewModel.UserViewModel;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -30,6 +33,7 @@ public class PersonalActivity extends AppCompatActivity {
 	private RecyclerView recyclerView;
 	private RecyclerViewPersonalAdapter recyclerViewPersonalItemAdapter;
 	private List<PersonalItem> personalItems;
+	private User user;
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
@@ -38,29 +42,26 @@ public class PersonalActivity extends AppCompatActivity {
 		personalItems = new ArrayList<>();
 		recyclerView = (RecyclerView)findViewById(R.id.recycleView);
 
+		requestUser();
+	}
+
+	private void preparePersonalPage() {
 		recyclerViewPersonalItemAdapter =
-				new RecyclerViewPersonalAdapter(personalItems, getMyUser());
+				new RecyclerViewPersonalAdapter(personalItems, this.user);
 		recyclerView.setHasFixedSize(true);
 		RecyclerView.LayoutManager layoutManager = new LinearLayoutManager(getApplicationContext());
 		recyclerView.setLayoutManager(layoutManager);
 		recyclerView.setItemAnimator(new DefaultItemAnimator());
 		recyclerView.setAdapter(recyclerViewPersonalItemAdapter);
 
-		prepareItems();
+		preparePersonalItems();
 	}
 
-	private void prepareItems(){
-
+	private void preparePersonalItems(){
 		PersonalItem personalItem = new PersonalItem();
 		personalItems.add(personalItem);
 
 		prepareExperiences();
-
-		prepareEducations();
-
-		prepareCertifications();
-
-		recyclerViewPersonalItemAdapter.notifyDataSetChanged();
 	}
 
 	private void prepareExperiences() {
@@ -72,11 +73,15 @@ public class PersonalActivity extends AppCompatActivity {
 		mutableLiveData.observeForever( experiences -> {
 			personalItems.add(new PersonalItem("Experience"));
 
+			if (experiences == null)
+				return;
+
 			for (Experience experience : experiences) {
 				System.out.println(experience);
 				personalItems.add(new PersonalItem(experience));
 			}
 
+			prepareEducations();
 		});
 	}
 
@@ -89,11 +94,15 @@ public class PersonalActivity extends AppCompatActivity {
 		mutableLiveData.observeForever( educations -> {
 			personalItems.add(new PersonalItem("Education"));
 
+			if (educations == null)
+				return;
+
 			for (Education education : educations) {
 				System.out.println(education);
 				personalItems.add(new PersonalItem(education));
 			}
 
+			prepareCertifications();
 		});
 	}
 
@@ -105,21 +114,43 @@ public class PersonalActivity extends AppCompatActivity {
 
 		mutableLiveData.observeForever( certifications -> {
 			personalItems.add(new PersonalItem("Certification"));
+
+			if (certifications == null)
+				return;
+
 			for (Certification certification : certifications) {
 				System.out.println(certification);
 				personalItems.add(new PersonalItem(certification));
 			}
 
+			recyclerViewPersonalItemAdapter.notifyDataSetChanged();
 		});
 	}
 
-	private User getMyUser() {
-		return new User("kostas", "tzogka",
-				"engineer", "mellon", 4);
+	public void requestUser() {
+		UserViewModel userViewModel = new UserViewModel();
+
+		MutableLiveData<User> mutableLiveDataUser =
+				userViewModel.getUser(getMyUserId());
+
+		mutableLiveDataUser.observeForever( user -> {
+			System.out.println("observe" + user);
+			if (user == null) {
+				System.out.println("personal - Didn't retrieve user");
+				Toast.makeText(this, "Internal error", Toast.LENGTH_SHORT).show();
+				return;
+			}
+			this.user = user;
+			preparePersonalPage();
+		});
 	}
 
-	private Integer getMyUserId()
-	{
+	private Integer getMyUserId() {
+
 		return 1;
+
+//		SharedPreferences prefs = this.getSharedPreferences(String.valueOf(R.string.preference_file),
+//						Context.MODE_PRIVATE);
+//		return prefs.getInt(String.valueOf(R.string.userId), -1);
 	}
 }

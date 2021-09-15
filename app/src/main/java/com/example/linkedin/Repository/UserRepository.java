@@ -107,4 +107,36 @@ public class UserRepository {
 		return userResponse;
 	}
 
+	public MutableLiveData<User> getUser(Integer userId) {
+
+		RestApi apiService = RestClient.getClient().create(RestApi.class);
+
+		System.out.println("user for get:" + userId);
+
+		apiService.getUser(userId).enqueue(new Callback<User>() {
+			@Override
+			public void onResponse(Call<User> call, Response<User> response) {
+				System.out.println("on success getUser" + response.code());
+				System.out.println(response.body());
+				userResponse.setValue(response.body());
+			}
+
+			@Override
+			public void onFailure(Call<User> call, Throwable t) {
+				System.out.println("on failure");
+				if (t.getCause() != null)
+					System.out.println("on failure" + t.getCause().toString());
+
+				if (t instanceof HttpException) {
+					HttpException response = (HttpException)t;
+					int code = response.code();
+					System.out.println(response.message());
+					System.out.println(code);
+				}
+			}
+		});
+
+		return userResponse;
+	}
+
 }

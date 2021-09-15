@@ -58,6 +58,9 @@ public interface RestApi {
 	@GET("user/")
 	Call<User> getUser(@Query("username") String username, @Query("password") String password);
 
+	@GET("user/{userId}")
+	Call<User> getUser(@Path("userId") Integer userId);
+
 
 	@POST("user/sign-up")
 	Call<Void> signUp(@Body User user);

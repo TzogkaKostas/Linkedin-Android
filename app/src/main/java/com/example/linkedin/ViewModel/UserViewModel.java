@@ -39,4 +39,10 @@ public class UserViewModel extends ViewModel {
 		return userResponse;
 	}
 
+	public MutableLiveData<User> getUser(Integer userId) {
+		userResponse = userRepository.getUser(userId);
+
+		return userResponse;
+	}
+
 }
