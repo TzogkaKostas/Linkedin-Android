@@ -13,10 +13,12 @@ import retrofit2.HttpException;
 import retrofit2.Response;
 
 public class UserRepository {
-	MutableLiveData<String> mutableLiveResponse;
+	MutableLiveData<String> saveResponse;
+	MutableLiveData<User> userResponse;
 
 	public UserRepository() {
-		mutableLiveResponse = new MutableLiveData<>();
+		saveResponse = new MutableLiveData<>();
+		userResponse = new MutableLiveData<>();
 	}
 
 	public MutableLiveData<String> getUserJWT(User user) {
@@ -28,11 +30,11 @@ public class UserRepository {
 			public void onResponse(Call<Void> call, Response<Void> response) {
 				if ( response.isSuccessful() &&
 						response.headers().get("Authorization") != null) {
-					mutableLiveResponse.setValue(response.headers().get("Authorization").
+					saveResponse.setValue(response.headers().get("Authorization").
 							substring("Bearer ".length()));
 				}
 				else {
-					mutableLiveResponse.setValue("");
+					saveResponse.setValue("");
 				}
 			}
 
@@ -45,7 +47,7 @@ public class UserRepository {
 			}
 		});
 
-		return mutableLiveResponse;
+		return saveResponse;
 	}
 
 	public MutableLiveData<String> signUp(User user) {
@@ -56,10 +58,10 @@ public class UserRepository {
 			@Override
 			public void onResponse(Call<Void> call, Response<Void> response) {
 				if (response.isSuccessful()) {
-					mutableLiveResponse.setValue("OK");
+					saveResponse.setValue("OK");
 				}
 				else {
-					mutableLiveResponse.setValue("NOK");
+					saveResponse.setValue("NOK");
 				}
 			}
 
@@ -72,6 +74,37 @@ public class UserRepository {
 			}
 		});
 
-		return mutableLiveResponse;
+		return saveResponse;
 	}
+
+	public MutableLiveData<User> getUser(String username, String password) {
+
+		RestApi apiService = RestClient.getClient().create(RestApi.class);
+
+		apiService.getUser(username, password).enqueue(new Callback<User>() {
+			@Override
+			public void onResponse(Call<User> call, Response<User> response) {
+				System.out.println("on success getUser" + response.code());
+				System.out.println(response.body());
+				userResponse.setValue(response.body());
+			}
+
+			@Override
+			public void onFailure(Call<User> call, Throwable t) {
+				System.out.println("on failure");
+				if (t.getCause() != null)
+					System.out.println("on failure" + t.getCause().toString());
+
+				if (t instanceof HttpException) {
+					HttpException response = (HttpException)t;
+					int code = response.code();
+					System.out.println(response.message());
+					System.out.println(code);
+				}
+			}
+		});
+
+		return userResponse;
+	}
+
 }

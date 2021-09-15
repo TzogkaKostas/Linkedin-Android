@@ -1,5 +1,6 @@
 package com.example.linkedin.RestAPI;
 
+import java.io.IOException;
 import java.security.cert.CertificateException;
 
 import javax.net.ssl.HostnameVerifier;
@@ -9,7 +10,10 @@ import javax.net.ssl.SSLSocketFactory;
 import javax.net.ssl.TrustManager;
 import javax.net.ssl.X509TrustManager;
 
+import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
 import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
@@ -19,6 +23,11 @@ public class RestClient {
 //	public static final String BASE_URL = "https://10.0.2.2:8181/";
 	public static final String BASE_URL = "http://10.0.2.2:8080/";
 	private static Retrofit retrofit = null;
+	private static String userJWT;
+
+	public static void setJWT(String JWT) {
+		userJWT = JWT;
+	}
 
 	public static Retrofit getClient() {
 		if (retrofit == null) {
@@ -29,10 +38,22 @@ public class RestClient {
 			OkHttpClient.Builder httpClient = new OkHttpClient.Builder();
 			httpClient.addInterceptor(logging);
 
+			OkHttpClient.Builder unsafeOkHttpClient = getUnsafeOkHttpClient();
+
+			unsafeOkHttpClient.addInterceptor(new Interceptor() {
+				@Override
+				public Response intercept(Chain chain) throws IOException {
+					Request newRequest  = chain.request().newBuilder()
+							.addHeader("Authorization", "Bearer " + userJWT)
+							.build();
+					return chain.proceed(newRequest);
+				}
+			});
+
 			retrofit = new Retrofit.Builder()
 					.baseUrl(BASE_URL)
 					.addConverterFactory(GsonConverterFactory.create())
-					.client(getUnsafeOkHttpClient().build())
+					.client(unsafeOkHttpClient.build())
 //					.client(httpClient.build())
 					.build();
 		}

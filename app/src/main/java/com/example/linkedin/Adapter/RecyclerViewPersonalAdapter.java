@@ -114,6 +114,8 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 
 
 	private void loadProfileImage(ProfileViewHolder profileViewHolder) {
+		if (getMyUserImageId() == null)
+			return;
 		//			String imageUri = "https://10.0.2.2:8181/user/image/1";
 		String imageUri = "http://10.0.2.2:8080/user/image/1";
 		Picasso.get().load(imageUri).into(profileViewHolder.image);
@@ -198,6 +200,10 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 			image = itemView.findViewById(R.id.personalImage);
 			backButton = itemView.findViewById(R.id.profileBackButton);
 		}
+	}
+
+	private Integer getMyUserImageId() {
+		return 1;
 	}
 
 }

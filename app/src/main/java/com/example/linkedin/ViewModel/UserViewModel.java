@@ -15,6 +15,7 @@ public class UserViewModel extends ViewModel {
 
 	private UserRepository userRepository;
 	private MutableLiveData<String> mutableLiveData;
+	private MutableLiveData<User> userResponse;
 
 	public UserViewModel(){
 		userRepository = new UserRepository();
@@ -30,6 +31,12 @@ public class UserViewModel extends ViewModel {
 		mutableLiveData = userRepository.signUp(user);
 
 		return mutableLiveData;
+	}
+
+	public MutableLiveData<User> getUser(String username, String password) {
+		userResponse = userRepository.getUser(username, password);
+
+		return userResponse;
 	}
 
 }

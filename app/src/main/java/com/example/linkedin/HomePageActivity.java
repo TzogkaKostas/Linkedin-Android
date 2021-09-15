@@ -16,8 +16,17 @@ public class HomePageActivity extends AppCompatActivity {
                 this.getSharedPreferences(String.valueOf(R.string.preference_file),
                         Context.MODE_PRIVATE);
         String JWT = prefs.getString(String.valueOf(R.string.JWT), null);
-        System.out.println(JWT);
+        System.out.println("homepage JWT" + JWT);
 
+        System.out.println("homepage userId" + getMyUserId());
+
+    }
+
+    private Integer getMyUserId() {
+        SharedPreferences prefs =
+                this.getSharedPreferences(String.valueOf(R.string.preference_file),
+                        Context.MODE_PRIVATE);
+        return prefs.getInt(String.valueOf(R.string.userId), -1);
     }
 
 

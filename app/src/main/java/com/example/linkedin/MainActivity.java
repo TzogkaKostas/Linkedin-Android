@@ -13,6 +13,7 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import com.example.linkedin.Model.User;
+import com.example.linkedin.RestAPI.RestClient;
 import com.example.linkedin.ViewModel.UserViewModel;
 
 public class MainActivity extends AppCompatActivity {
@@ -33,6 +34,10 @@ public class MainActivity extends AppCompatActivity {
     public void onClickLoginButton(View view) {
         UserViewModel userViewModel = new UserViewModel();
 
+        requestJWT(userViewModel);
+    }
+
+    public void requestJWT(UserViewModel userViewModel) {
         MutableLiveData<String> mutableLiveDataJWT =
                 userViewModel.getUserJWT(new User(email.getText().toString(),
                         password.getText().toString()));
@@ -46,18 +51,48 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
 
+            requestUser(userViewModel);
+
             saveJWT(JWT);
             Intent intent = new Intent(this, HomePageActivity.class);
             startActivity(intent);
         });
     }
 
+    public void requestUser(UserViewModel userViewModel) {
+        MutableLiveData<User> mutableLiveDataUser =
+                userViewModel.getUser(email.getText().toString(), password.getText().toString());
+
+        mutableLiveDataUser.observeForever( user -> {
+
+            if (user == null) {
+                System.out.println("shall not happen - Didn't retrieve user");
+                Toast.makeText(this, "Internal error", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            saveUserId(user.getUserId());
+        });
+    }
+
     public void saveJWT(String userJWT) {
+
+        RestClient.setJWT(userJWT);
+
         SharedPreferences sharedPref =
                 getSharedPreferences(String.valueOf(R.string.preference_file),
                         Context.MODE_PRIVATE);
         SharedPreferences.Editor editor = sharedPref.edit();
         editor.putString(String.valueOf(R.string.JWT), userJWT);
+        editor.apply();
+    }
+
+    public void saveUserId(Integer userId) {
+        SharedPreferences sharedPref =
+                getSharedPreferences(String.valueOf(R.string.preference_file),
+                        Context.MODE_PRIVATE);
+        SharedPreferences.Editor editor = sharedPref.edit();
+        editor.putInt(String.valueOf(R.string.userId), userId);
         editor.apply();
     }
 

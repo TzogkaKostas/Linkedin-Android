@@ -16,6 +16,7 @@ import retrofit2.http.GET;
 import retrofit2.http.PATCH;
 import retrofit2.http.POST;
 import retrofit2.http.Path;
+import retrofit2.http.Query;
 
 public interface RestApi {
 	@GET("user/{userId}/experiences")
@@ -53,6 +54,9 @@ public interface RestApi {
 
 	@DELETE("user/experience/{experienceId}")
 	Call<ResponseBody> deleteExperience(@Path("experienceId") Integer experienceId);
+
+	@GET("user/")
+	Call<User> getUser(@Query("username") String username, @Query("password") String password);
 
 
 	@POST("user/sign-up")

@@ -1,6 +1,7 @@
 package com.example.linkedin.Model;
 
 public class User {
+    private Integer userId;
     private String username;
     private String password;
     private String name;
@@ -8,14 +9,22 @@ public class User {
     private String phoneNumber;
     private String workingPosition;
     private String workingPlace;
-    private Integer multimediaId;
+    private Integer imageId;
 
-    public Integer getMultimediaId() {
-        return multimediaId;
+    public Integer getUserId() {
+        return userId;
     }
 
-    public void setMultimediaId(Integer multimediaId) {
-        this.multimediaId = multimediaId;
+    public void setUserId(Integer userId) {
+        this.userId = userId;
+    }
+
+    public Integer getImageId() {
+        return imageId;
+    }
+
+    public void setImageId(Integer imageId) {
+        this.imageId = imageId;
     }
 
     public String getUsername() {
@@ -77,12 +86,11 @@ public class User {
     public User() {
     }
 
-    public User(String name, String surname, String workingPosition, String workingPlace, Integer multimediaId) {
+    public User(String name, String surname, String workingPosition, String workingPlace) {
         this.name = name;
         this.surname = surname;
         this.workingPosition = workingPosition;
         this.workingPlace = workingPlace;
-        this.multimediaId = multimediaId;
     }
 
     public User(String username, String password) {
@@ -98,15 +106,26 @@ public class User {
         this.phoneNumber = phoneNumber;
     }
 
+    public User(String name, String surname, String workingPosition, String workingPlace, Integer imageId) {
+        this.name = name;
+        this.surname = surname;
+        this.workingPosition = workingPosition;
+        this.workingPlace = workingPlace;
+        this.imageId = imageId;
+    }
+
     @Override
     public String toString() {
-        return "UserDto{" +
-                ", email='" + username + '\'' +
+        return "User{" +
+                "userId=" + userId +
+                ", username='" + username + '\'' +
                 ", password='" + password + '\'' +
                 ", name='" + name + '\'' +
                 ", surname='" + surname + '\'' +
+                ", phoneNumber='" + phoneNumber + '\'' +
                 ", workingPosition='" + workingPosition + '\'' +
-                ", workingPlace=" + workingPlace +
+                ", workingPlace='" + workingPlace + '\'' +
+                ", imageId=" + imageId +
                 '}';
     }
 }
