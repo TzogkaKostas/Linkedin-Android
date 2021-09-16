@@ -97,7 +97,8 @@ public class AddPersonalItemActivity extends AppCompatActivity {
 			if (response.equals("OK")) {
 				System.out.println("save successfully!");
 				Toast.makeText(this, "save successfully", Toast.LENGTH_LONG).show();
-
+				Intent intent = new Intent(this, PersonalActivity.class);
+				startActivity(intent);
 			}
 			else {
 				System.out.println("save failed");
@@ -116,6 +117,8 @@ public class AddPersonalItemActivity extends AppCompatActivity {
 			if (response.equals("OK")) {
 				System.out.println("save successfully!");
 				Toast.makeText(this, "save successfully", Toast.LENGTH_LONG).show();
+				Intent intent = new Intent(this, PersonalActivity.class);
+				startActivity(intent);
 			}
 			else {
 				System.out.println("save failed");
@@ -134,6 +137,8 @@ public class AddPersonalItemActivity extends AppCompatActivity {
 			if (response.equals("OK")) {
 				System.out.println("save successfully!");
 				Toast.makeText(this, "save successfully", Toast.LENGTH_LONG).show();
+				Intent intent = new Intent(this, PersonalActivity.class);
+				startActivity(intent);
 			}
 			else {
 				System.out.println("save failed");

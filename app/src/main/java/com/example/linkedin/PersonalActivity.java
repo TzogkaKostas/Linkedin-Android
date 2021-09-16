@@ -1,10 +1,11 @@
 package com.example.linkedin;
 
-import android.content.Context;
+import android.Manifest;
 import android.content.Intent;
-import android.content.SharedPreferences;
+import android.database.Cursor;
+import android.net.Uri;
 import android.os.Bundle;
-import android.view.View;
+import android.provider.MediaStore;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -24,9 +25,13 @@ import com.example.linkedin.ViewModel.EducationViewModel;
 import com.example.linkedin.ViewModel.ExperienceViewModel;
 import com.example.linkedin.ViewModel.UserViewModel;
 
-import java.io.Serializable;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+
+import okhttp3.MediaType;
+import okhttp3.MultipartBody;
+import okhttp3.RequestBody;
 
 public class PersonalActivity extends AppCompatActivity {
 
@@ -40,14 +45,14 @@ public class PersonalActivity extends AppCompatActivity {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_personal);
 		personalItems = new ArrayList<>();
-		recyclerView = (RecyclerView)findViewById(R.id.recycleView);
+		recyclerView = findViewById(R.id.recycleView);
 
 		requestUser();
 	}
 
 	private void preparePersonalPage() {
 		recyclerViewPersonalItemAdapter =
-				new RecyclerViewPersonalAdapter(personalItems, this.user);
+				new RecyclerViewPersonalAdapter(personalItems, this.user, this);
 		recyclerView.setHasFixedSize(true);
 		RecyclerView.LayoutManager layoutManager = new LinearLayoutManager(getApplicationContext());
 		recyclerView.setLayoutManager(layoutManager);
@@ -127,6 +132,49 @@ public class PersonalActivity extends AppCompatActivity {
 		});
 	}
 
+	@Override
+	protected void onActivityResult(int requestCode, int resultCode, Intent imageReturnedIntent) {
+		super.onActivityResult(requestCode, resultCode, imageReturnedIntent);
+		System.out.println(requestCode);
+		System.out.println(resultCode);
+
+		switch(requestCode) {
+			case 0:
+			case 1:
+				if(resultCode == RESULT_OK){
+					File file = new File(getRealPathFromURI(imageReturnedIntent.getData()));
+
+					System.out.println(getRealPathFromURI(imageReturnedIntent.getData()));
+
+					RequestBody requestFile =
+							RequestBody.create(MediaType.parse("multipart/form-data"), file);
+
+					MultipartBody.Part multipartBody =
+							MultipartBody.Part.createFormData("imageFile", file.getName(),
+									requestFile);
+
+					UserViewModel userViewModel = new UserViewModel();
+					userViewModel.saveUserImage(1, multipartBody);
+				}
+
+				break;
+		}
+	}
+
+	private String getRealPathFromURI(Uri contentURI) {
+		String result;
+		Cursor cursor = getContentResolver().query(contentURI, null, null, null, null);
+		if (cursor == null) { // Source is Dropbox or other similar local file path
+			result = contentURI.getPath();
+		} else {
+			cursor.moveToFirst();
+			int idx = cursor.getColumnIndex(MediaStore.Images.ImageColumns.DATA);
+			result = cursor.getString(idx);
+			cursor.close();
+		}
+		return result;
+	}
+
 	public void requestUser() {
 		UserViewModel userViewModel = new UserViewModel();
 
@@ -153,4 +201,5 @@ public class PersonalActivity extends AppCompatActivity {
 //						Context.MODE_PRIVATE);
 //		return prefs.getInt(String.valueOf(R.string.userId), -1);
 	}
+
 }

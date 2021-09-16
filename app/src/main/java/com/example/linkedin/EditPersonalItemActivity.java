@@ -92,7 +92,8 @@ public class EditPersonalItemActivity extends AppCompatActivity {
 			if (response.equals("OK")) {
 				System.out.println("save successfully!");
 				Toast.makeText(this, "save successfully", Toast.LENGTH_LONG).show();
-
+				Intent intent = new Intent(this, PersonalActivity.class);
+				startActivity(intent);
 			}
 			else {
 				System.out.println("save failed");
@@ -111,6 +112,8 @@ public class EditPersonalItemActivity extends AppCompatActivity {
 			if (response.equals("OK")) {
 				System.out.println("save successfully!");
 				Toast.makeText(this, "save successfully", Toast.LENGTH_LONG).show();
+				Intent intent = new Intent(this, PersonalActivity.class);
+				startActivity(intent);
 			}
 			else {
 				System.out.println("save failed");
@@ -129,6 +132,8 @@ public class EditPersonalItemActivity extends AppCompatActivity {
 			if (response.equals("OK")) {
 				System.out.println("save successfully!");
 				Toast.makeText(this, "save successfully", Toast.LENGTH_LONG).show();
+				Intent intent = new Intent(this, PersonalActivity.class);
+				startActivity(intent);
 			}
 			else {
 				System.out.println("save failed");
@@ -147,7 +152,8 @@ public class EditPersonalItemActivity extends AppCompatActivity {
 			if (response.equals("OK")) {
 				System.out.println("save successfully!");
 				Toast.makeText(this, "save successfully", Toast.LENGTH_LONG).show();
-
+					Intent intent = new Intent(this, PersonalActivity.class);
+					startActivity(intent);
 			}
 			else {
 				System.out.println("save failed");
@@ -165,11 +171,14 @@ public class EditPersonalItemActivity extends AppCompatActivity {
 		saveResponse.observeForever( response -> {
 			if (response.equals("OK")) {
 				System.out.println("save successfully!");
-				Toast.makeText(this, "save successfully", Toast.LENGTH_LONG).show();
+				Toast.makeText(getApplicationContext(), "save successfully",
+						Toast.LENGTH_LONG).show();
+				Intent intent = new Intent(this, PersonalActivity.class);
+				startActivity(intent);
 			}
 			else {
 				System.out.println("save failed");
-				Toast.makeText(this, "save failed...", Toast.LENGTH_LONG).show();
+				Toast.makeText(getApplicationContext(), "save failed...", Toast.LENGTH_LONG).show();
 			}
 		});
 	}
@@ -184,6 +193,8 @@ public class EditPersonalItemActivity extends AppCompatActivity {
 			if (response.equals("OK")) {
 				System.out.println("save successfully!");
 				Toast.makeText(this, "save successfully", Toast.LENGTH_LONG).show();
+				Intent intent = new Intent(this, PersonalActivity.class);
+				startActivity(intent);
 			}
 			else {
 				System.out.println("save failed");

@@ -1,6 +1,7 @@
 package com.example.linkedin.ViewModel;
 
 
+import java.io.File;
 import java.util.List;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
@@ -10,12 +11,16 @@ import com.example.linkedin.Model.Certification;
 import com.example.linkedin.Model.User;
 import com.example.linkedin.Repository.UserRepository;
 
+import okhttp3.MultipartBody;
+import okhttp3.ResponseBody;
+
 
 public class UserViewModel extends ViewModel {
 
 	private UserRepository userRepository;
 	private MutableLiveData<String> mutableLiveData;
 	private MutableLiveData<User> userResponse;
+	private MutableLiveData<ResponseBody> imageResponse;
 
 	public UserViewModel(){
 		userRepository = new UserRepository();
@@ -43,6 +48,12 @@ public class UserViewModel extends ViewModel {
 		userResponse = userRepository.getUser(userId);
 
 		return userResponse;
+	}
+
+	public MutableLiveData<ResponseBody> saveUserImage(Integer userId, MultipartBody.Part part) {
+		imageResponse = userRepository.saveUserImage(userId, part);
+
+		return imageResponse;
 	}
 
 }
