@@ -51,8 +51,6 @@ public class NetworkActivity extends AppCompatActivity {
 
 		connectionsLiveData.observeForever( connectedUsersLiveData -> {
 
-			System.out.println(connectedUsersLiveData);
-
 			this.connectedUsers.add(new User());
 
 			for (User user : connectedUsersLiveData)

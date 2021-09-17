@@ -16,13 +16,13 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.LinkedIn"
         tools:targetApi="m">
-        <activity android:name=".SignUpActivity" />
-        <activity android:name=".HomePageActivity" />
-        <activity android:name=".EditPersonalItemActivity" />
         <activity android:name=".AddPersonalItemActivity" />
-        <activity android:name=".PersonalActivity" />
+        <activity android:name=".EditPersonalItemActivity" />
+        <activity android:name=".HomePageActivity" />
         <activity android:name=".MainActivity" />
-<!--        <activity android:name=".AddPersonalItemActivity" />-->
+<!--        <activity android:name=".NetworkActivity" />-->
+        <activity android:name=".PersonalActivity" />
+        <activity android:name=".SignUpActivity" />
 
         <activity android:name=".NetworkActivity">
             <intent-filter>

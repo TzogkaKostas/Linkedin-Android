@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:orientation="horizontal"
     android:layout_width="fill_parent"
+    android:id="@+id/itemHeaderRelativeLayout"
     tools:context=".PersonalActivity">
 
     <TextView

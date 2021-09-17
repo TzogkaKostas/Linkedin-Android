@@ -1,20 +1,17 @@
 package com.example.linkedin.Adapter;
 
-import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
-import android.net.Uri;
 import android.provider.MediaStore;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.lifecycle.MutableLiveData;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.linkedin.AddPersonalItemActivity;
@@ -25,18 +22,9 @@ import com.example.linkedin.Model.User;
 import com.example.linkedin.PersonalActivity;
 import com.example.linkedin.R;
 import com.example.linkedin.RestAPI.ImageLoader;
-import com.example.linkedin.ViewModel.UserViewModel;
-import com.squareup.picasso.OkHttp3Downloader;
-import com.squareup.picasso.Picasso;
 
-import java.io.IOException;
 import java.io.Serializable;
 import java.util.List;
-
-import okhttp3.Interceptor;
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.Response;
 
 public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 	private static final int TYPE_PROFILE = 0;
@@ -80,6 +68,16 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 		if (holder instanceof HeaderViewHolder) {
 			HeaderViewHolder headerViewHolder = (HeaderViewHolder) holder;
 			headerViewHolder.header.setText(personalItem.getHeader());
+
+			System.out.println(isMyProfile());
+			System.out.println(getMyUserId() + user.toString());
+
+			if (!isMyProfile()) {
+				headerViewHolder.headerLinearLayout.
+						removeView(headerViewHolder.headerLinearLayout.findViewById(R.id.headerButton));
+				return;
+			}
+
 			headerViewHolder.headerButton.setOnClickListener(new View.OnClickListener() {
 				@Override
 				public void onClick(View view) {
@@ -95,24 +93,32 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 			ProfileViewHolder profileViewHolder = (ProfileViewHolder) holder;
 			profileViewHolder.working.setText(user.getWorkingPosition() + " at " + user.getWorkingPlace());
 
-			profileViewHolder.backButton.setOnClickListener(new View.OnClickListener() {
+			if (isMyProfile()) {
+				profileViewHolder.profileLayout.
+						removeView(profileViewHolder.profileLayout.findViewById(R.id.profileChatButton));
+				return;
+			}
+
+			profileViewHolder.chatButton.setOnClickListener(new View.OnClickListener() {
 				@Override
 				public void onClick(View view) {
-					System.out.println("view start home page...");
 					Intent intent = new Intent(view.getContext(), HomePageActivity.class);
 					view.getContext().startActivity(intent);
 				}
 			});
 
+			ImageLoader.loadProfileImage(profileViewHolder, user.getUserId());
+
+			if (!isMyProfile())
+				return;
+
 			profileViewHolder.image.setOnClickListener(new View.OnClickListener() {
 				@Override
 				public void onClick(View view) {
-					Intent pickPhoto = new Intent(Intent.ACTION_PICK,  MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-					personalActivity.startActivityForResult(pickPhoto , 1);//one can be replaced with any action code
+					Intent pickPhoto = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+					personalActivity.startActivityForResult(pickPhoto, 1);//one can be replaced with any action code
 				}
 			});
-
-			ImageLoader.loadProfileImage(profileViewHolder, user.getUserId());
 
 			return;
 		}
@@ -123,6 +129,9 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 		itemViewHolder.field2.setText(personalItem.getField2());
 		itemViewHolder.startDate.setText(personalItem.getStartDate() + "  -");
 		itemViewHolder.endDate.setText(personalItem.getEndDate());
+
+		if (!isMyProfile())
+			return;
 
 		itemViewHolder.relativeLayout.setOnClickListener(new View.OnClickListener() {
 			@Override
@@ -183,11 +192,13 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 
 		public TextView header;
 		public Button headerButton;
+		public LinearLayout headerLinearLayout;
 
 		public HeaderViewHolder(View itemView) {
 			super(itemView);
 			header = itemView.findViewById(R.id.itemHeader);
 			headerButton = itemView.findViewById(R.id.headerButton);
+			headerLinearLayout = itemView.findViewById(R.id.itemHeaderRelativeLayout);
 		}
 	}
 
@@ -195,13 +206,15 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 
 		public TextView working;
 		public ImageView image;
-		public Button backButton;
+		public Button chatButton;
+		public RelativeLayout profileLayout;
 
 		public ProfileViewHolder(View itemView) {
 			super(itemView);
 			working = itemView.findViewById(R.id.personalWorking);
 			image = itemView.findViewById(R.id.personalImage);
-			backButton = itemView.findViewById(R.id.profileBackButton);
+			chatButton = itemView.findViewById(R.id.profileChatButton);
+			profileLayout = itemView.findViewById(R.id.profileRelativeLayout);
 		}
 	}
 
@@ -209,9 +222,13 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 
 		return 1;
 
-//		SharedPreferences prefs = this.getSharedPreferences(String.valueOf(R.string.preference_file),
+//		SharedPreferences prefs = personalActivity.getSharedPreferences(String.valueOf(R.string.preference_file),
 //						Context.MODE_PRIVATE);
 //		return prefs.getInt(String.valueOf(R.string.userId), -1);
+	}
+
+	private boolean isMyProfile() {
+		return getMyUserId().equals(user.getUserId());
 	}
 
 }

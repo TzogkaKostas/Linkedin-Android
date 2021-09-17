@@ -1,5 +1,8 @@
 package com.example.linkedin.Adapter;
 
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -7,13 +10,18 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.SearchView;
 import android.widget.TextView;
+
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.linkedin.HomePageActivity;
 import com.example.linkedin.Model.User;
 import com.example.linkedin.NetworkActivity;
+import com.example.linkedin.PersonalActivity;
 import com.example.linkedin.R;
 import com.example.linkedin.RestAPI.ImageLoader;
 
+import java.io.Serializable;
 import java.util.List;
 
 public class RecyclerViewNetworkAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
@@ -45,8 +53,6 @@ public class RecyclerViewNetworkAdapter extends RecyclerView.Adapter<RecyclerVie
 	public void onBindViewHolder(RecyclerView.ViewHolder holder,
 	                             final int position) {
 
-		System.out.println("bind" + position);
-
 		if (holder instanceof RecyclerViewNetworkAdapter.SearchViewHolder) {
 			RecyclerViewNetworkAdapter.SearchViewHolder searchViewHolder =
 					(RecyclerViewNetworkAdapter.SearchViewHolder) holder;
@@ -64,8 +70,6 @@ public class RecyclerViewNetworkAdapter extends RecyclerView.Adapter<RecyclerVie
 
 		final User user = connectedUsers.get(position);
 
-		System.out.println("bind" + user);
-
 		if (holder instanceof RecyclerViewNetworkAdapter.NetworkUserViewHolder) {
 			RecyclerViewNetworkAdapter.NetworkUserViewHolder networkUserViewHolder =
 					(RecyclerViewNetworkAdapter.NetworkUserViewHolder) holder;
@@ -73,14 +77,14 @@ public class RecyclerViewNetworkAdapter extends RecyclerView.Adapter<RecyclerVie
 			networkUserViewHolder.working.setText(user.getWorkingPosition() + " at " + user.getWorkingPlace());
 			networkUserViewHolder.name.setText(user.getName() + " " + user.getSurname());
 
-//			userViewHolder.name.setOnClickListener(new View.OnClickListener() {
-//				@Override
-//				public void onClick(View view) {
-//					System.out.println("view start home page...");
-//					Intent intent = new Intent(view.getContext(), HomePageActivity.class);
-//					view.getContext().startActivity(intent);
-//				}
-//			});
+			networkUserViewHolder.constraintLayout.setOnClickListener(new View.OnClickListener() {
+				@Override
+				public void onClick(View view) {
+					Intent intent = new Intent(view.getContext(), PersonalActivity.class);
+					intent.putExtra("userId", (Serializable) user.getUserId());
+					view.getContext().startActivity(intent);
+				}
+			});
 //
 			ImageLoader.loadNetworkUserImage(networkUserViewHolder, user.getUserId());
 		}
@@ -93,7 +97,6 @@ public class RecyclerViewNetworkAdapter extends RecyclerView.Adapter<RecyclerVie
 
 	@Override
 	public int getItemViewType(int position) {
-		System.out.println("pos:" + position);
 		return position > 0 ? TYPE_USER : TYPE_SEARCH;
 	}
 
@@ -114,13 +117,25 @@ public class RecyclerViewNetworkAdapter extends RecyclerView.Adapter<RecyclerVie
 		public ImageView image;
 		public TextView name;
 		public TextView working;
+		public ConstraintLayout constraintLayout;
 
 		public NetworkUserViewHolder(View itemView) {
 			super(itemView);
 			image = itemView.findViewById(R.id.networkUserImage);
 			name = itemView.findViewById(R.id.networkUserName);
 			working = itemView.findViewById(R.id.networkUserWorking);
+			constraintLayout = itemView.findViewById(R.id.networkRelativeLayout);
 		}
+	}
+
+	private Integer getMyUserId() {
+
+		return 1;
+
+//		SharedPreferences prefs =
+//				networkActivity.getSharedPreferences(String.valueOf(R.string.preference_file),
+//						Context.MODE_PRIVATE);
+//		return prefs.getInt(String.valueOf(R.string.userId), -1);
 	}
 
 }

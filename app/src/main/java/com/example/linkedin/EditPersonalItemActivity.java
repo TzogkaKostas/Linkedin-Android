@@ -79,6 +79,7 @@ public class EditPersonalItemActivity extends AppCompatActivity {
 		Toast.makeText(view.getContext(), "click back", Toast.LENGTH_LONG).show();
 
 		Intent intent = new Intent(this, PersonalActivity.class);
+		intent.putExtra("userId", getMyUserId());
 		startActivity(intent);
 	}
 
@@ -222,5 +223,11 @@ public class EditPersonalItemActivity extends AppCompatActivity {
 
 		return updatedPersonalItem;
 	}
+
+	private Integer getMyUserId()
+	{
+		return 1;
+	}
+
 
 }

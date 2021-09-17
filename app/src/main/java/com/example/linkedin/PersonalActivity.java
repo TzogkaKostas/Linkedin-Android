@@ -38,6 +38,7 @@ public class PersonalActivity extends AppCompatActivity {
 	private RecyclerView recyclerView;
 	private RecyclerViewPersonalAdapter recyclerViewPersonalItemAdapter;
 	private List<PersonalItem> personalItems;
+	private Integer personalUserId;
 	private User user;
 
 	@Override
@@ -47,7 +48,11 @@ public class PersonalActivity extends AppCompatActivity {
 		personalItems = new ArrayList<>();
 		recyclerView = findViewById(R.id.personalRecycleView);
 
-		requestUser();
+		personalUserId = (Integer) getIntent().getSerializableExtra("userId");
+
+		System.out.println("person:" + personalUserId);
+
+		requestUser(personalUserId);
 	}
 
 	private void preparePersonalPage() {
@@ -73,7 +78,7 @@ public class PersonalActivity extends AppCompatActivity {
 		ExperienceViewModel experienceViewModel = new ExperienceViewModel();
 
 		MutableLiveData<List<Experience>> mutableLiveData =
-				experienceViewModel.getExperiences(getMyUserId());
+				experienceViewModel.getExperiences(personalUserId);
 
 		mutableLiveData.observeForever( experiences -> {
 			personalItems.add(new PersonalItem("Experience"));
@@ -82,7 +87,6 @@ public class PersonalActivity extends AppCompatActivity {
 				return;
 
 			for (Experience experience : experiences) {
-				System.out.println(experience);
 				personalItems.add(new PersonalItem(experience));
 			}
 
@@ -94,7 +98,7 @@ public class PersonalActivity extends AppCompatActivity {
 		EducationViewModel educationViewModel = new EducationViewModel();
 
 		MutableLiveData<List<Education>> mutableLiveData =
-				educationViewModel.getEducations(getMyUserId());
+				educationViewModel.getEducations(personalUserId);
 
 		mutableLiveData.observeForever( educations -> {
 			personalItems.add(new PersonalItem("Education"));
@@ -103,7 +107,6 @@ public class PersonalActivity extends AppCompatActivity {
 				return;
 
 			for (Education education : educations) {
-				System.out.println(education);
 				personalItems.add(new PersonalItem(education));
 			}
 
@@ -115,7 +118,7 @@ public class PersonalActivity extends AppCompatActivity {
 		CertificationViewModel certificationViewModel = new CertificationViewModel();
 
 		MutableLiveData<List<Certification>> mutableLiveData =
-				certificationViewModel.getCertifications(getMyUserId());
+				certificationViewModel.getCertifications(personalUserId);
 
 		mutableLiveData.observeForever( certifications -> {
 			personalItems.add(new PersonalItem("Certification"));
@@ -124,7 +127,6 @@ public class PersonalActivity extends AppCompatActivity {
 				return;
 
 			for (Certification certification : certifications) {
-				System.out.println(certification);
 				personalItems.add(new PersonalItem(certification));
 			}
 
@@ -135,16 +137,12 @@ public class PersonalActivity extends AppCompatActivity {
 	@Override
 	protected void onActivityResult(int requestCode, int resultCode, Intent imageReturnedIntent) {
 		super.onActivityResult(requestCode, resultCode, imageReturnedIntent);
-		System.out.println(requestCode);
-		System.out.println(resultCode);
 
 		switch(requestCode) {
 			case 0:
 			case 1:
 				if(resultCode == RESULT_OK){
 					File file = new File(getRealPathFromURI(imageReturnedIntent.getData()));
-
-					System.out.println(getRealPathFromURI(imageReturnedIntent.getData()));
 
 					RequestBody requestFile =
 							RequestBody.create(MediaType.parse("multipart/form-data"), file);
@@ -175,14 +173,13 @@ public class PersonalActivity extends AppCompatActivity {
 		return result;
 	}
 
-	public void requestUser() {
+	public void requestUser(Integer userId) {
 		UserViewModel userViewModel = new UserViewModel();
 
 		MutableLiveData<User> mutableLiveDataUser =
-				userViewModel.getUser(getMyUserId());
+				userViewModel.getUser(userId);
 
 		mutableLiveDataUser.observeForever( user -> {
-			System.out.println("observe" + user);
 			if (user == null) {
 				System.out.println("personal - Didn't retrieve user");
 				Toast.makeText(this, "Internal error", Toast.LENGTH_SHORT).show();
@@ -191,15 +188,6 @@ public class PersonalActivity extends AppCompatActivity {
 			this.user = user;
 			preparePersonalPage();
 		});
-	}
-
-	private Integer getMyUserId() {
-
-		return 1;
-
-//		SharedPreferences prefs = this.getSharedPreferences(String.valueOf(R.string.preference_file),
-//						Context.MODE_PRIVATE);
-//		return prefs.getInt(String.valueOf(R.string.userId), -1);
 	}
 
 }

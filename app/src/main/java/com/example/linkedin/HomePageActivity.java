@@ -7,6 +7,8 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 
+import java.io.Serializable;
+
 public class HomePageActivity extends AppCompatActivity {
 
     @Override
@@ -33,6 +35,7 @@ public class HomePageActivity extends AppCompatActivity {
 
 	public void onClick(View view) {
         Intent intent = new Intent(this, PersonalActivity.class);
+        intent.putExtra("userId", (Serializable) 1);
         startActivity(intent);
 	}
 }
