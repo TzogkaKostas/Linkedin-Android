@@ -21,6 +21,7 @@ public class UserViewModel extends ViewModel {
 	private MutableLiveData<String> mutableLiveData;
 	private MutableLiveData<User> userResponse;
 	private MutableLiveData<ResponseBody> imageResponse;
+	MutableLiveData<List<User>> connections;
 
 	public UserViewModel(){
 		userRepository = new UserRepository();
@@ -54,6 +55,11 @@ public class UserViewModel extends ViewModel {
 		imageResponse = userRepository.saveUserImage(userId, part);
 
 		return imageResponse;
+	}
+
+	public MutableLiveData<List<User>> getConnections(Integer userId) {
+		connections = userRepository.requestConnections(userId);
+		return connections;
 	}
 
 }

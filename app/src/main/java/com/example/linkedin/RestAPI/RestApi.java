@@ -69,6 +69,9 @@ public interface RestApi {
 	Call<ResponseBody> saveUserImage(@Path("userId") Integer userId,
 	                                 @Part MultipartBody.Part filePart);
 
+	@GET("network/{userId}/connections")
+	Call<List<User>> getConnections(@Path("userId") Integer userId);
+
 
 	@POST("user/sign-up")
 	Call<Void> signUp(@Body User user);

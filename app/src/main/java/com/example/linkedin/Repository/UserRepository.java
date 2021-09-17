@@ -3,9 +3,12 @@ package com.example.linkedin.Repository;
 
 import androidx.lifecycle.MutableLiveData;
 
+import com.example.linkedin.Model.Certification;
 import com.example.linkedin.Model.User;
 import com.example.linkedin.RestAPI.RestApi;
 import com.example.linkedin.RestAPI.RestClient;
+
+import java.util.List;
 
 import okhttp3.MultipartBody;
 import okhttp3.ResponseBody;
@@ -18,11 +21,13 @@ public class UserRepository {
 	MutableLiveData<String> saveResponse;
 	MutableLiveData<User> userResponse;
 	MutableLiveData<ResponseBody> imageResponse;
+	MutableLiveData<List<User>> connections;
 
 	public UserRepository() {
 		saveResponse = new MutableLiveData<>();
 		userResponse = new MutableLiveData<>();
 		imageResponse = new MutableLiveData<>();
+		connections = new MutableLiveData<>();
 	}
 
 	public MutableLiveData<String> getUserJWT(User user) {
@@ -160,6 +165,36 @@ public class UserRepository {
 		});
 
 		return imageResponse;
+	}
+
+	public MutableLiveData<List<User>> requestConnections(Integer userId) {
+
+		RestApi apiService = RestClient.getClient().create(RestApi.class);
+
+		apiService.getConnections(userId).enqueue(new Callback<List<User>>() {
+			@Override
+			public void onResponse(Call<List<User>> call, Response<List<User>> response) {
+				System.out.println("on success");
+				System.out.println(response.body());
+				connections.setValue(response.body());
+			}
+
+			@Override
+			public void onFailure(Call<List<User>> call, Throwable t) {
+				System.out.println("on failure");
+				if (t.getCause() != null)
+					System.out.println("on failure" + t.getCause().toString());
+
+				if (t instanceof HttpException) {
+					HttpException response = (HttpException)t;
+					int code = response.code();
+					System.out.println(response.message());
+					System.out.println(code);
+				}
+			}
+		});
+
+		return connections;
 	}
 
 }

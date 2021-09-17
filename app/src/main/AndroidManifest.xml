@@ -20,11 +20,11 @@
         <activity android:name=".HomePageActivity" />
         <activity android:name=".EditPersonalItemActivity" />
         <activity android:name=".AddPersonalItemActivity" />
-
-<!--        <activity android:name=".PersonalActivity" />-->
+        <activity android:name=".PersonalActivity" />
         <activity android:name=".MainActivity" />
+<!--        <activity android:name=".AddPersonalItemActivity" />-->
 
-        <activity android:name=".PersonalActivity">
+        <activity android:name=".NetworkActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

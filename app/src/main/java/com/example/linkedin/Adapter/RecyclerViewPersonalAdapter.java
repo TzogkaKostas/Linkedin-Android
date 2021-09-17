@@ -24,6 +24,7 @@ import com.example.linkedin.Model.PersonalItem;
 import com.example.linkedin.Model.User;
 import com.example.linkedin.PersonalActivity;
 import com.example.linkedin.R;
+import com.example.linkedin.RestAPI.ImageLoader;
 import com.example.linkedin.ViewModel.UserViewModel;
 import com.squareup.picasso.OkHttp3Downloader;
 import com.squareup.picasso.Picasso;
@@ -111,7 +112,7 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 				}
 			});
 
-			loadProfileImage(profileViewHolder);
+			ImageLoader.loadProfileImage(profileViewHolder, user.getUserId());
 
 			return;
 		}
@@ -135,53 +136,6 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 			}
 		});
 	}
-
-
-	private void loadProfileImage(ProfileViewHolder profileViewHolder) {
-
-		//			String imageUri = "https://10.0.2.2:8181/user/image/1";
-		String imageUri = "http://10.0.2.2:8080/user/1/image";
-
-		//NO DEBUG
-//		Picasso.get().load(imageUri).into(profileViewHolder.image);
-
-		//DEBUG
-
-//		Picasso.Builder builder = new Picasso.Builder(profileViewHolder.image.getContext()).;
-//		builder.listener(new Picasso.Listener()
-//		{
-//			@Override
-//			public void onImageLoadFailed(Picasso picasso, Uri uri, Exception exception)
-//			{
-//				exception.printStackTrace();
-//				System.out.println(uri);
-//			}
-//		});
-//		builder.build().load(imageUri).into(profileViewHolder.image);
-
-
-		// send jwt token
-
-		OkHttpClient client = new OkHttpClient.Builder()
-				.addInterceptor(new Interceptor() {
-					@Override
-					public Response intercept(Interceptor.Chain chain) throws IOException {
-						Request newRequest = chain.request().newBuilder()
-								.addHeader("Authorization", "Bearer " + getMyJwt())
-								.build();
-						return chain.proceed(newRequest);
-					}
-				})
-				.build();
-
-		Picasso picasso = new Picasso.Builder(profileViewHolder.image.getContext())
-				.downloader(new OkHttp3Downloader(client))
-				.build();
-
-		picasso.load(imageUri).into(profileViewHolder.image);
-
-	}
-
 
 	@Override
 	public int getItemCount() {
@@ -237,7 +191,7 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 		}
 	}
 
-	class ProfileViewHolder extends RecyclerView.ViewHolder{
+	public class ProfileViewHolder extends RecyclerView.ViewHolder{
 
 		public TextView working;
 		public ImageView image;
@@ -258,15 +212,6 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 //		SharedPreferences prefs = this.getSharedPreferences(String.valueOf(R.string.preference_file),
 //						Context.MODE_PRIVATE);
 //		return prefs.getInt(String.valueOf(R.string.userId), -1);
-	}
-
-	private String getMyJwt() {
-		return "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJwb3N0bWFuIiwiZXhwIjoxNjMyMjg1NDUzfQ.mVIaL2sTrUdrkXgv0G-rCfaefgZMwht9XwLUkwXjp7Z0u4n51hd4I1yqS8ovbtVNQ3JM-DL_ByMk05k1WhBpCg";
-
-//		SharedPreferences prefs =
-//				personalActivity.getSharedPreferences(String.valueOf(R.string.preference_file),
-//						Context.MODE_PRIVATE);
-//		return prefs.getString(String.valueOf(R.string.JWT), "");
 	}
 
 }

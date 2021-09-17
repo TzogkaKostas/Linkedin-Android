@@ -45,7 +45,7 @@ public class PersonalActivity extends AppCompatActivity {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_personal);
 		personalItems = new ArrayList<>();
-		recyclerView = findViewById(R.id.recycleView);
+		recyclerView = findViewById(R.id.personalRecycleView);
 
 		requestUser();
 	}
