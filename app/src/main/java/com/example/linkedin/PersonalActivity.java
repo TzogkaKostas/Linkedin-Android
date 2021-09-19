@@ -1,8 +1,8 @@
 package com.example.linkedin;
 
-import android.Manifest;
 import android.content.Intent;
 import android.database.Cursor;
+import android.icu.text.SymbolTable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
@@ -56,15 +56,19 @@ public class PersonalActivity extends AppCompatActivity {
 	}
 
 	private void preparePersonalPage() {
+		preparePersonalItems();
+	}
+
+	private void prepareRecycleView(Boolean isConnected) {
 		recyclerViewPersonalItemAdapter =
-				new RecyclerViewPersonalAdapter(personalItems, this.user, this);
+				new RecyclerViewPersonalAdapter(personalItems, this.user, isConnected, this);
 		recyclerView.setHasFixedSize(true);
 		RecyclerView.LayoutManager layoutManager = new LinearLayoutManager(getApplicationContext());
 		recyclerView.setLayoutManager(layoutManager);
 		recyclerView.setItemAnimator(new DefaultItemAnimator());
 		recyclerView.setAdapter(recyclerViewPersonalItemAdapter);
 
-		preparePersonalItems();
+		recyclerViewPersonalItemAdapter.notifyDataSetChanged();
 	}
 
 	private void preparePersonalItems(){
@@ -130,7 +134,7 @@ public class PersonalActivity extends AppCompatActivity {
 				personalItems.add(new PersonalItem(certification));
 			}
 
-			recyclerViewPersonalItemAdapter.notifyDataSetChanged();
+			FindIfIsConnected();
 		});
 	}
 
@@ -187,6 +191,27 @@ public class PersonalActivity extends AppCompatActivity {
 			}
 			this.user = user;
 			preparePersonalPage();
+		});
+	}
+
+	private Integer getMyUserId() {
+
+		return 1;
+
+//		SharedPreferences prefs = this.getSharedPreferences(String.valueOf(R.string.preference_file),
+//						Context.MODE_PRIVATE);
+//		return prefs.getInt(String.valueOf(R.string.userId), -1);
+	}
+
+	private void FindIfIsConnected() {
+		UserViewModel userViewModel = new UserViewModel();
+
+		MutableLiveData<Boolean> mutableLiveData =
+				userViewModel.isConnected(getMyUserId(), personalUserId);
+
+		mutableLiveData.observeForever( isConnected -> {
+			System.out.println("isconnected:" + isConnected);
+			prepareRecycleView(isConnected);
 		});
 	}
 

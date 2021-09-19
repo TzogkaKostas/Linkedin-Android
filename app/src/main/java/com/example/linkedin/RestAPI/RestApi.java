@@ -3,11 +3,13 @@ package com.example.linkedin.RestAPI;
 import com.example.linkedin.Model.Certification;
 import com.example.linkedin.Model.Education;
 import com.example.linkedin.Model.Experience;
+import com.example.linkedin.Model.Request;
 import com.example.linkedin.Model.User;
 
 import java.util.List;
 import java.util.SplittableRandom;
 
+import okhttp3.Connection;
 import okhttp3.MultipartBody;
 import okhttp3.ResponseBody;
 import retrofit2.Call;
@@ -72,6 +74,14 @@ public interface RestApi {
 	@GET("network/{userId}/connections")
 	Call<List<User>> getConnections(@Path("userId") Integer userId);
 
+	@GET("network/users")
+	Call<List<User>> searchUsers(@Query("query") String query);
+
+	@GET("network/connection")
+	Call<Boolean> isConnected(@Query("userIdA") Integer userIdA, @Query("userIdB") Integer userIdB);
+
+	@POST("network/request")
+	Call<ResponseBody> connectionRequest(@Body Request request);
 
 	@POST("user/sign-up")
 	Call<Void> signUp(@Body User user);

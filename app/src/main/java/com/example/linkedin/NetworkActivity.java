@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.linkedin.Adapter.RecyclerViewNetworkAdapter;
+import com.example.linkedin.Model.PersonalItem;
 import com.example.linkedin.Model.User;
 import com.example.linkedin.ViewModel.UserViewModel;
 
@@ -19,21 +20,24 @@ public class NetworkActivity extends AppCompatActivity {
 
 	private RecyclerView recyclerView;
 	private RecyclerViewNetworkAdapter recyclerViewNetworkAdapter;
-	private List<User> connectedUsers;
+	private List<User> networkUsers;
+	private String query;
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_network);
-		connectedUsers = new ArrayList<>();
+		networkUsers = new ArrayList<>();
 		recyclerView = findViewById(R.id.networkRecycleView);
 
-		prepareConnectedUsers();
+		query = (String) getIntent().getSerializableExtra("query");
+
+		prepareNetwork();
 	}
 
-	private void prepareConnectedUsers() {
+	private void prepareNetwork() {
 		recyclerViewNetworkAdapter =
-				new RecyclerViewNetworkAdapter(connectedUsers,this);
+				new RecyclerViewNetworkAdapter(networkUsers,this);
 		recyclerView.setHasFixedSize(true);
 		RecyclerView.LayoutManager layoutManager = new LinearLayoutManager(getApplicationContext());
 		recyclerView.setLayoutManager(layoutManager);
@@ -46,17 +50,21 @@ public class NetworkActivity extends AppCompatActivity {
 	private void prepareNetworkUsers() {
 		UserViewModel userViewModel = new UserViewModel();
 
-		MutableLiveData<List<User>> connectionsLiveData =
-				userViewModel.getConnections(getMyUserId());
+		MutableLiveData<List<User>> connectionsLiveData;
 
-		connectionsLiveData.observeForever( connectedUsersLiveData -> {
+		if (query != null)
+			connectionsLiveData = userViewModel.searchUsers(query);
+		else
+			connectionsLiveData = userViewModel.getConnections(getMyUserId());
 
-			this.connectedUsers.add(new User());
+		connectionsLiveData.observeForever( networkUsersLiveData -> {
 
-			for (User user : connectedUsersLiveData)
+			this.networkUsers.add(new User());
+
+			for (User user : networkUsersLiveData)
 				System.out.println(user);
 
-			this.connectedUsers.addAll(connectedUsersLiveData);
+			this.networkUsers.addAll(networkUsersLiveData);
 
 			recyclerViewNetworkAdapter.notifyDataSetChanged();
 		});

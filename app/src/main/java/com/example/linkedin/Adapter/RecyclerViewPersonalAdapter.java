@@ -12,16 +12,21 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.lifecycle.MutableLiveData;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.linkedin.AddPersonalItemActivity;
 import com.example.linkedin.EditPersonalItemActivity;
 import com.example.linkedin.HomePageActivity;
+import com.example.linkedin.Model.Experience;
 import com.example.linkedin.Model.PersonalItem;
+import com.example.linkedin.Model.Request;
 import com.example.linkedin.Model.User;
 import com.example.linkedin.PersonalActivity;
 import com.example.linkedin.R;
 import com.example.linkedin.RestAPI.ImageLoader;
+import com.example.linkedin.ViewModel.ExperienceViewModel;
+import com.example.linkedin.ViewModel.UserViewModel;
 
 import java.io.Serializable;
 import java.util.List;
@@ -34,12 +39,14 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 
 	private List<PersonalItem> personalItems;
 	private User user;
+	private Boolean isConnected;
 
 	public RecyclerViewPersonalAdapter(List<PersonalItem> personalItems, User user,
-	                                   PersonalActivity personalActivity){
+	                                   Boolean isConnected, PersonalActivity personalActivity){
 		this.personalItems = personalItems;
 		this.user = user;
 		this.personalActivity = personalActivity;
+		this.isConnected = isConnected;
 	}
 
 	@Override
@@ -99,13 +106,24 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 				return;
 			}
 
-			profileViewHolder.chatButton.setOnClickListener(new View.OnClickListener() {
-				@Override
-				public void onClick(View view) {
-					Intent intent = new Intent(view.getContext(), HomePageActivity.class);
-					view.getContext().startActivity(intent);
-				}
-			});
+			if (isConnected != null && isConnected) {
+				profileViewHolder.chatButton.setOnClickListener(new View.OnClickListener() {
+					@Override
+					public void onClick(View view) {
+						Intent intent = new Intent(view.getContext(), HomePageActivity.class);
+						view.getContext().startActivity(intent);
+					}
+				});
+			}
+			else {
+				profileViewHolder.chatButton.setText("Connect");
+				profileViewHolder.chatButton.setOnClickListener(new View.OnClickListener() {
+					@Override
+					public void onClick(View view) {
+						sendConnectionRequest(new Request(getMyUserId(), user.getUserId()));
+					}
+				});
+			}
 
 			ImageLoader.loadProfileImage(profileViewHolder, user.getUserId());
 
@@ -142,6 +160,24 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 				Intent intent = new Intent(view.getContext(), EditPersonalItemActivity.class);
 				intent.putExtra("personalItem", (Serializable) personalItem);
 				view.getContext().startActivity(intent);
+			}
+		});
+	}
+
+	private void sendConnectionRequest(Request request) {
+		UserViewModel userViewModel = new UserViewModel();
+
+		MutableLiveData<String> saveResponse =
+				userViewModel.connectionRequest(request);
+
+		saveResponse.observeForever( response -> {
+			if (response.equals("OK")) {
+				System.out.println("request was sent successfully!");
+				Toast.makeText(personalActivity, "request was sent successfully", Toast.LENGTH_LONG).show();
+			}
+			else {
+				System.out.println("save failed");
+				Toast.makeText(personalActivity, "save failed...", Toast.LENGTH_LONG).show();
 			}
 		});
 	}

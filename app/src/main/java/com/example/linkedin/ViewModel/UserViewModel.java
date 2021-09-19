@@ -8,6 +8,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.example.linkedin.Model.Certification;
+import com.example.linkedin.Model.Request;
 import com.example.linkedin.Model.User;
 import com.example.linkedin.Repository.UserRepository;
 
@@ -20,7 +21,8 @@ public class UserViewModel extends ViewModel {
 	private UserRepository userRepository;
 	private MutableLiveData<String> mutableLiveData;
 	private MutableLiveData<User> userResponse;
-	private MutableLiveData<ResponseBody> imageResponse;
+	private MutableLiveData<Boolean> isConnectedResponse;
+	private MutableLiveData<ResponseBody> imageResponse, connectionRequestResponse;
 	MutableLiveData<List<User>> connections;
 
 	public UserViewModel(){
@@ -60,6 +62,22 @@ public class UserViewModel extends ViewModel {
 	public MutableLiveData<List<User>> getConnections(Integer userId) {
 		connections = userRepository.requestConnections(userId);
 		return connections;
+	}
+
+	public MutableLiveData<List<User>> searchUsers(String query) {
+		connections = userRepository.searchUsers(query);
+		return connections;
+	}
+
+	public MutableLiveData<Boolean> isConnected(Integer userIdA, Integer userIdB) {
+		isConnectedResponse = userRepository.isConnected(userIdA, userIdB);
+
+		return isConnectedResponse;
+	}
+
+	public MutableLiveData<String> connectionRequest(Request request) {
+		mutableLiveData = userRepository.connectionRequest(request);
+		return mutableLiveData;
 	}
 
 }

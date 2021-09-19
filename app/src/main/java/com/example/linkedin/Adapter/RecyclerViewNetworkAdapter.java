@@ -59,10 +59,9 @@ public class RecyclerViewNetworkAdapter extends RecyclerView.Adapter<RecyclerVie
 			searchViewHolder.searchButton.setOnClickListener(new View.OnClickListener() {
 				@Override
 				public void onClick(View view) {
-					System.out.println("search for item...TODO");
-//					Intent intent = new Intent(view.getContext(), AddPersonalItemActivity.class);
-//					intent.putExtra("personalItem", (Serializable) personalItem);
-//					view.getContext().startActivity(intent);
+					Intent intent = new Intent(view.getContext(), NetworkActivity.class);
+					intent.putExtra("query", (Serializable) searchViewHolder.searchText.getQuery().toString());
+					view.getContext().startActivity(intent);
 				}
 			});
 			return;
