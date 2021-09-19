@@ -148,9 +148,13 @@ public class AddPersonalItemActivity extends AppCompatActivity {
 		});
 	}
 
-	private Integer getMyUserId()
-	{
+	private Integer getMyUserId() {
+
 		return 1;
+
+//		SharedPreferences prefs = this.getSharedPreferences(String.valueOf(R.string.preference_file),
+//						Context.MODE_PRIVATE);
+//		return prefs.getInt(String.valueOf(R.string.userId), -1);
 	}
 
 }

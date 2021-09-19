@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/jobAddItemHeader"
+        android:layout_width="224dp"
+        android:layout_height="51dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginLeft="16dp"
+        android:layout_marginTop="16dp"
+        android:textSize="34sp"
+        android:textStyle="bold"
+        android:textColor="#000000"
+        android:text="Job"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <EditText
+        android:id="@+id/jobAddItemTitle"
+        android:layout_width="319dp"
+        android:layout_height="41dp"
+        android:layout_marginTop="24dp"
+        android:hint="Title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/jobAddItemHeader" />
+
+    <EditText
+        android:id="@+id/jobAddItemCompany"
+        android:layout_width="319dp"
+        android:layout_height="45dp"
+        android:layout_marginTop="24dp"
+        android:hint="Company"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/jobAddItemTitle" />
+
+    <EditText
+        android:id="@+id/jobAddItemLocation"
+        android:layout_width="319dp"
+        android:layout_height="47dp"
+        android:layout_marginTop="24dp"
+        android:hint="Location"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.503"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/jobAddItemCompany" />
+
+    <Button
+        android:id="@+id/jobAddItemButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="164dp"
+        android:layout_marginLeft="164dp"
+        android:layout_marginTop="56dp"
+        android:onClick="onClickAddJobItemButton"
+        android:text="Add"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/jobAddItemLocation" />
+</androidx.constraintlayout.widget.ConstraintLayout>

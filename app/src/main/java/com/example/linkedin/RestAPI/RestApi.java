@@ -1,8 +1,10 @@
 package com.example.linkedin.RestAPI;
 
+import com.example.linkedin.Model.Application;
 import com.example.linkedin.Model.Certification;
 import com.example.linkedin.Model.Education;
 import com.example.linkedin.Model.Experience;
+import com.example.linkedin.Model.Job;
 import com.example.linkedin.Model.Request;
 import com.example.linkedin.Model.User;
 
@@ -24,6 +26,12 @@ import retrofit2.http.Path;
 import retrofit2.http.Query;
 
 public interface RestApi {
+	@POST("user/sign-up")
+	Call<Void> signUp(@Body User user);
+
+	@POST("login")
+	Call<Void> login(@Body User user);
+
 	@GET("user/{userId}/experiences")
 	Call<List<Experience>> getExperiences(@Path("userId") Integer userId);
 
@@ -83,9 +91,17 @@ public interface RestApi {
 	@POST("network/request")
 	Call<ResponseBody> connectionRequest(@Body Request request);
 
-	@POST("user/sign-up")
-	Call<Void> signUp(@Body User user);
 
-	@POST("login")
-	Call<Void> login(@Body User user);
+	@GET("job/{userId}")
+	Call<List<Job>> getJobs(@Path("userId") Integer userId);
+
+	@POST("job")
+	Call<ResponseBody> saveJob(@Body Job job);
+
+	@POST("job/application")
+	Call<ResponseBody> saveApplication(@Body Application application);
+
+	@GET("job")
+	Call<List<Job>> getJobsByCreator(@Query("userCreator") Integer userCreator);
+
 }

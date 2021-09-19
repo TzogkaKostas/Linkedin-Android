@@ -2,7 +2,6 @@ package com.example.linkedin;
 
 import android.content.Intent;
 import android.database.Cursor;
-import android.icu.text.SymbolTable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
@@ -210,7 +209,7 @@ public class PersonalActivity extends AppCompatActivity {
 				userViewModel.isConnected(getMyUserId(), personalUserId);
 
 		mutableLiveData.observeForever( isConnected -> {
-			System.out.println("isconnected:" + isConnected);
+			System.out.println("isConnected:" + isConnected);
 			prepareRecycleView(isConnected);
 		});
 	}

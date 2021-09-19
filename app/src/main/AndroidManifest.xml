@@ -20,11 +20,13 @@
         <activity android:name=".EditPersonalItemActivity" />
         <activity android:name=".HomePageActivity" />
         <activity android:name=".MainActivity" />
-<!--        <activity android:name=".NetworkActivity" />-->
+        <activity android:name=".NetworkActivity" />
         <activity android:name=".PersonalActivity" />
         <activity android:name=".SignUpActivity" />
+                <activity android:name=".AddJobItemActivity" />
+        <!--        <activity android:name=".JobActivity" />-->
 
-        <activity android:name=".NetworkActivity">
+        <activity android:name=".JobActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

@@ -133,8 +133,10 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 			profileViewHolder.image.setOnClickListener(new View.OnClickListener() {
 				@Override
 				public void onClick(View view) {
-					Intent pickPhoto = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-					personalActivity.startActivityForResult(pickPhoto, 1);//one can be replaced with any action code
+					Intent pickPhoto = new Intent(Intent.ACTION_PICK,
+							MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+					personalActivity.startActivityForResult(pickPhoto,
+							1);//one can be replaced with any action code
 				}
 			});
 
