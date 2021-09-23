@@ -13,6 +13,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.linkedin.AddJobItemActivity;
+import com.example.linkedin.ApplicationActivity;
 import com.example.linkedin.JobActivity;
 import com.example.linkedin.Model.Application;
 import com.example.linkedin.Model.Job;
@@ -63,6 +64,12 @@ public class RecyclerViewJobAdapter extends RecyclerView.Adapter<RecyclerView.Vi
 				}
 			});
 
+			if (areMyJobs) {
+				jobHeaderViewHolder.constraintLayout.removeView(
+						jobHeaderViewHolder.constraintLayout.findViewById(R.id.jobHeaderViewButton));
+				return;
+			}
+
 			jobHeaderViewHolder.viewButton.setOnClickListener(new View.OnClickListener() {
 				@Override
 				public void onClick(View view) {
@@ -89,11 +96,9 @@ public class RecyclerViewJobAdapter extends RecyclerView.Adapter<RecyclerView.Vi
 				jobItemViewHolder.constraintLayout.setOnClickListener(new View.OnClickListener() {
 					@Override
 					public void onClick(View view) {
-//						Intent intent = new Intent(view.getContext(), JobActivity.class);
-//						intent.putExtra("areMyJobs", (Serializable) true);
-//						view.getContext().startActivity(intent);
-
-						// GO TO VIEW JOB'S APPLICATIONS
+						Intent intent = new Intent(view.getContext(), ApplicationActivity.class);
+						intent.putExtra("jobId", (Serializable) job.getJobId());
+						view.getContext().startActivity(intent);
 					}
 				});
 			}
@@ -139,11 +144,13 @@ public class RecyclerViewJobAdapter extends RecyclerView.Adapter<RecyclerView.Vi
 
 		public Button addButton;
 		public Button viewButton;
+		public ConstraintLayout constraintLayout;
 
 		public JobHeaderViewHolder(View itemView) {
 			super(itemView);
 			addButton = itemView.findViewById(R.id.jobHeaderAddButton);
 			viewButton = itemView.findViewById(R.id.jobHeaderViewButton);
+			constraintLayout = itemView.findViewById(R.id.jobHeaderConstrainLayout);
 		}
 	}
 

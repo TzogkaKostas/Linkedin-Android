@@ -14,6 +14,7 @@ import android.widget.TextView;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.linkedin.ApplicationActivity;
 import com.example.linkedin.HomePageActivity;
 import com.example.linkedin.Model.User;
 import com.example.linkedin.NetworkActivity;
@@ -28,12 +29,21 @@ public class RecyclerViewNetworkAdapter extends RecyclerView.Adapter<RecyclerVie
 	private static final int TYPE_SEARCH = 0;
 	private static final int TYPE_USER = 1;
 	private NetworkActivity networkActivity;
+	PersonalActivity personalActivity;
+	private boolean isApplicationsPage;
 
 	private List<User> connectedUsers;
 
 	public RecyclerViewNetworkAdapter(List<User> connectedUsers, NetworkActivity networkActivity) {
 		this.connectedUsers = connectedUsers;
 		this.networkActivity = networkActivity;
+		this.isApplicationsPage = false;
+	}
+
+	public RecyclerViewNetworkAdapter(List<User> connectedUsers, ApplicationActivity applicationActivity) {
+		this.connectedUsers = connectedUsers;
+		this.personalActivity = personalActivity;
+		this.isApplicationsPage = true;
 	}
 
 	@Override
@@ -53,9 +63,24 @@ public class RecyclerViewNetworkAdapter extends RecyclerView.Adapter<RecyclerVie
 	public void onBindViewHolder(RecyclerView.ViewHolder holder,
 	                             final int position) {
 
+		System.out.println("isApplicationsPage222" + isApplicationsPage);
+
 		if (holder instanceof RecyclerViewNetworkAdapter.SearchViewHolder) {
 			RecyclerViewNetworkAdapter.SearchViewHolder searchViewHolder =
 					(RecyclerViewNetworkAdapter.SearchViewHolder) holder;
+
+			System.out.println("isApplicationsPage22233" + isApplicationsPage);
+
+			if (isApplicationsPage) {
+				searchViewHolder.constraintLayout.
+						removeView(searchViewHolder.
+								constraintLayout.findViewById(R.id.networkSearchText));
+				searchViewHolder.constraintLayout.
+						removeView(searchViewHolder.
+								constraintLayout.findViewById(R.id.networkSearchButton));
+				return;
+			}
+
 			searchViewHolder.searchButton.setOnClickListener(new View.OnClickListener() {
 				@Override
 				public void onClick(View view) {
@@ -66,6 +91,8 @@ public class RecyclerViewNetworkAdapter extends RecyclerView.Adapter<RecyclerVie
 			});
 			return;
 		}
+
+
 
 		final User user = connectedUsers.get(position);
 
@@ -84,7 +111,7 @@ public class RecyclerViewNetworkAdapter extends RecyclerView.Adapter<RecyclerVie
 					view.getContext().startActivity(intent);
 				}
 			});
-//
+
 			ImageLoader.loadNetworkUserImage(networkUserViewHolder, user.getUserId());
 		}
 	}
@@ -103,11 +130,13 @@ public class RecyclerViewNetworkAdapter extends RecyclerView.Adapter<RecyclerVie
 
 		public SearchView searchText;
 		public Button searchButton;
+		public ConstraintLayout constraintLayout;
 
 		public SearchViewHolder(View itemView) {
 			super(itemView);
 			searchText = itemView.findViewById(R.id.networkSearchText);
 			searchButton = itemView.findViewById(R.id.networkSearchButton);
+			constraintLayout = itemView.findViewById(R.id.networkSearchLayout);
 		}
 	}
 

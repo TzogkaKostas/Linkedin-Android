@@ -23,8 +23,9 @@
         <activity android:name=".NetworkActivity" />
         <activity android:name=".PersonalActivity" />
         <activity android:name=".SignUpActivity" />
-                <activity android:name=".AddJobItemActivity" />
-        <!--        <activity android:name=".JobActivity" />-->
+        <activity android:name=".AddJobItemActivity" />
+        <activity android:name=".ApplicationActivity" />
+<!--                <activity android:name=".JobActivity" />-->
 
         <activity android:name=".JobActivity">
             <intent-filter>

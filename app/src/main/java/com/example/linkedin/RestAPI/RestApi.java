@@ -104,4 +104,7 @@ public interface RestApi {
 	@GET("job")
 	Call<List<Job>> getJobsByCreator(@Query("userCreator") Integer userCreator);
 
+	@GET("job/application/{jobId}")
+	Call<List<User>> getJobApplications(@Path("jobId") Integer jobId);
+
 }

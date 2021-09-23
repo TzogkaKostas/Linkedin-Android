@@ -5,6 +5,7 @@ import androidx.lifecycle.MutableLiveData;
 import com.example.linkedin.Model.Application;
 import com.example.linkedin.Model.Certification;
 import com.example.linkedin.Model.Job;
+import com.example.linkedin.Model.User;
 import com.example.linkedin.RestAPI.RestApi;
 import com.example.linkedin.RestAPI.RestClient;
 
@@ -20,11 +21,13 @@ import retrofit2.Response;
 
 public class JobRepository {
 	MutableLiveData<List<Job>> jobs;
+	MutableLiveData<List<User>> users;
 	MutableLiveData<String> saveResponse;
 
 	public JobRepository() {
 		this.jobs = new MutableLiveData<>();
 		this.saveResponse = new MutableLiveData<>();
+		this.users = new MutableLiveData<>();
 	}
 
 	public MutableLiveData<List<Job>> requestJobs(Integer userId) {
@@ -141,6 +144,35 @@ public class JobRepository {
 		});
 
 		return jobs;
+	}
+
+	public MutableLiveData<List<User>> requestApplications(Integer jobId) {
+
+		RestApi apiService = RestClient.getClient().create(RestApi.class);
+
+		apiService.getJobApplications(jobId).enqueue(new Callback<List<User>>() {
+			@Override
+			public void onResponse(Call<List<User>> call, Response<List<User>> response) {
+				System.out.println("on success");
+				users.setValue(response.body());
+			}
+
+			@Override
+			public void onFailure(Call<List<User>> call, Throwable t) {
+				System.out.println("on failure");
+				if (t.getCause() != null)
+					System.out.println("on failure" + t.getCause().toString());
+
+				if (t instanceof HttpException) {
+					HttpException response = (HttpException)t;
+					int code = response.code();
+					System.out.println(response.message());
+					System.out.println(code);
+				}
+			}
+		});
+
+		return users;
 	}
 
 }

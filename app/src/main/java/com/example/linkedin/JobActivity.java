@@ -31,6 +31,7 @@ public class JobActivity extends AppCompatActivity {
 		recyclerView = findViewById(R.id.jobRecycleView);
 
 		areMyJobs = (Boolean) getIntent().getSerializableExtra("areMyJobs");
+		areMyJobs = areMyJobs != null;
 
 		prepareJobs();
 	}

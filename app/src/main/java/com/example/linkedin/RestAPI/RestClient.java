@@ -40,7 +40,7 @@ public class RestClient {
 
 			OkHttpClient.Builder unsafeOkHttpClient = getUnsafeOkHttpClient();
 
-			userJWT = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJwb3N0bWFuIiwiZXhwIjoxNjMyMjg1NDUzfQ.mVIaL2sTrUdrkXgv0G-rCfaefgZMwht9XwLUkwXjp7Z0u4n51hd4I1yqS8ovbtVNQ3JM-DL_ByMk05k1WhBpCg";
+			userJWT = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJwb3N0bWFuIiwiZXhwIjoxNjMyOTM3NDAzfQ.F5hLwK1d4QH3pvwB_s9J6-RkXh5KPmwOCqYRdvkpY5iVQZI5sXazuN3D-w4Vr5V-OEsyVDDiE1m0g2qzfJN2EQ";
 
 			unsafeOkHttpClient.addInterceptor(new Interceptor() {
 				@Override
