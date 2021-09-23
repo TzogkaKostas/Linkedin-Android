@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".SettingsActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <Button
+            android:id="@+id/UploadArticle"
+            android:layout_width="197dp"
+            android:layout_height="75dp"
+            android:layout_marginTop="72dp"
+            android:onClick="onClickUploadArticleButton"
+            android:text="Continue"
+            app:backgroundTint="#2867B2"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/UploadFille" />
+
+        <ImageView
+            android:id="@+id/UploadArticleLogo"
+            android:layout_width="173dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="16dp"
+            android:scaleType="fitStart"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/logo"
+            tools:srcCompat="@drawable/logo" />
+
+        <TextView
+            android:id="@+id/UploadArticleView"
+            android:layout_width="300dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="20dp"
+            android:text="Upload Article"
+            android:textColor="#000000"
+            android:textSize="34sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/UploadArticleLogo" />
+
+        <EditText
+            android:id="@+id/toUploadText"
+            android:layout_width="375dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="18dp"
+            android:ems="10"
+            android:hint="Insert text.."
+            android:inputType="textEmailAddress"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/UploadArticleView" />
+
+        <Button
+            android:id="@+id/UploadFille"
+            android:layout_width="107dp"
+            android:layout_height="75dp"
+            android:layout_marginTop="72dp"
+            android:onClick="onClickUploadArticleButton"
+            android:text="Choose fille"
+            app:backgroundTint="#2867B2"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/toUploadText" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

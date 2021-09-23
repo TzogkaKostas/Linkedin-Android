@@ -5,6 +5,7 @@ import com.example.linkedin.Model.Certification;
 import com.example.linkedin.Model.Education;
 import com.example.linkedin.Model.Experience;
 import com.example.linkedin.Model.Job;
+import com.example.linkedin.Model.Post;
 import com.example.linkedin.Model.Request;
 import com.example.linkedin.Model.User;
 
@@ -91,7 +92,6 @@ public interface RestApi {
 	@POST("network/request")
 	Call<ResponseBody> connectionRequest(@Body Request request);
 
-
 	@GET("job/{userId}")
 	Call<List<Job>> getJobs(@Path("userId") Integer userId);
 
@@ -106,5 +106,14 @@ public interface RestApi {
 
 	@GET("job/application/{jobId}")
 	Call<List<User>> getJobApplications(@Path("jobId") Integer jobId);
+
+	@PATCH("user")
+	Call<Void> updateUser(@Body User user);
+
+	@POST("post")
+	Call<Void> savePost(@Body Post post);
+
+	@GET("post/1")
+	Call<List<Post>> getPosts();
 
 }

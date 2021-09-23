@@ -113,6 +113,11 @@ public class User {
         this.workingPlace = workingPlace;
         this.imageId = imageId;
     }
+    public User(Integer userId, String username, String password) {
+        this.userId = userId;
+        this.username = username;
+        this.password = password;
+    }
 
     @Override
     public String toString() {

@@ -16,18 +16,18 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.LinkedIn"
         tools:targetApi="m">
+        <activity android:name=".SettingsActivity" />
+        <activity android:name=".UploadArticleActivity" />
         <activity android:name=".AddPersonalItemActivity" />
         <activity android:name=".EditPersonalItemActivity" />
         <activity android:name=".HomePageActivity" />
-        <activity android:name=".MainActivity" />
         <activity android:name=".NetworkActivity" />
         <activity android:name=".PersonalActivity" />
         <activity android:name=".SignUpActivity" />
         <activity android:name=".AddJobItemActivity" />
         <activity android:name=".ApplicationActivity" />
+        <activity android:name=".MainActivity">
 <!--                <activity android:name=".JobActivity" />-->
-
-        <activity android:name=".JobActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

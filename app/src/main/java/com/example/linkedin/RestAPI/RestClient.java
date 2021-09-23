@@ -40,8 +40,8 @@ public class RestClient {
 
 			OkHttpClient.Builder unsafeOkHttpClient = getUnsafeOkHttpClient();
 
-			userJWT = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJwb3N0bWFuIiwiZXhwIjoxNjMyOTM3NDAzfQ.F5hLwK1d4QH3pvwB_s9J6-RkXh5KPmwOCqYRdvkpY5iVQZI5sXazuN3D-w4Vr5V-OEsyVDDiE1m0g2qzfJN2EQ";
-
+			//userJWT = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJwb3N0bWFuIiwiZXhwIjoxNjMyOTM3NDAzfQ.F5hLwK1d4QH3pvwB_s9J6-RkXh5KPmwOCqYRdvkpY5iVQZI5sXazuN3D-w4Vr5V-OEsyVDDiE1m0g2qzfJN2EQ";
+			userJWT = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhbGJlcnRvMUBnbWFpbC5jb20iLCJleHAiOjE2MzI5Njg3MTh9.-jy2i6retAWTcY9oBcytiNaLh9JtXpgVVohXTU28TgnwO1V9GB3j1HP1mIL4qrdSokYq8lENxCJMhpjjQ6Jyjw";
 			unsafeOkHttpClient.addInterceptor(new Interceptor() {
 				@Override
 				public Response intercept(Chain chain) throws IOException {

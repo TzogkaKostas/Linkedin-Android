@@ -1,41 +1,144 @@
 package com.example.linkedin;
 
-import androidx.appcompat.app.AppCompatActivity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.Gravity;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
+import android.widget.PopupMenu;
+import android.widget.TextView;
+import android.widget.Toast;
 
-import java.io.Serializable;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.MutableLiveData;
 
-public class HomePageActivity extends AppCompatActivity {
+import com.example.linkedin.Model.Post;
+import com.example.linkedin.ViewModel.PostViewModel;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static android.widget.Toast.LENGTH_SHORT;
+import static com.example.linkedin.R.layout;
+import static com.example.linkedin.R.string;
+
+public class HomePageActivity extends AppCompatActivity implements PopupMenu.OnMenuItemClickListener {
+
+    private List<Post> personalPosts;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_home_page);
+        setContentView(layout.activity_home_page);
 
         SharedPreferences prefs =
-                this.getSharedPreferences(String.valueOf(R.string.preference_file),
+                this.getSharedPreferences(String.valueOf(string.preference_file),
                         Context.MODE_PRIVATE);
-        String JWT = prefs.getString(String.valueOf(R.string.JWT), null);
-        System.out.println("homepage JWT" + JWT);
-
-        System.out.println("homepage userId" + getMyUserId());
-
+        String JWT = prefs.getString(String.valueOf(string.JWT), null);
+        System.out.println(JWT);
+        personalPosts = new ArrayList<>();
+        preparePosts();
     }
 
-    private Integer getMyUserId() {
-        SharedPreferences prefs =
-                this.getSharedPreferences(String.valueOf(R.string.preference_file),
-                        Context.MODE_PRIVATE);
-        return prefs.getInt(String.valueOf(R.string.userId), -1);
-    }
-
-	public void onClick(View view) {
-        Intent intent = new Intent(this, PersonalActivity.class);
-        intent.putExtra("userId", (Serializable) 1);
+    // handle bottom bar button activities:
+    public void onClickHomePage(View view) {
+        Intent intent = new Intent(this, HomePageActivity.class);
         startActivity(intent);
-	}
+    };
+
+    public void onClickPostMessage(View view) {
+        Intent intent = new Intent(this, UploadArticleActivity.class);
+        startActivity(intent);
+    };
+
+    public void onClickNetwork(View view) {
+        Intent intent = new Intent(this, NetworkActivity.class);
+        startActivity(intent);
+    };
+
+    public void onClickAds(View view) {
+        Intent intent = new Intent(this, SignUpActivity.class);
+        startActivity(intent);
+    };
+
+    public void onClickNews(View view) {
+        Intent intent = new Intent(this, JobActivity.class);
+        startActivity(intent);
+    };
+    // Set up upper bar:
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        // Inflate the menu; this adds items to the action bar if it is present.
+        getMenuInflater().inflate(R.menu.toolbar_items_home_page, menu);
+        return super.onCreateOptionsMenu(menu);
+        //return true;
+    }
+    // handle upper bar button activities:
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+        if (id == R.id.profile) {
+            // do something here
+            View btn = findViewById(R.id.profile);
+            btn.setOnClickListener(new View.OnClickListener() {
+                //@Override
+                public void onClick(View v) {
+                    PopupMenu popup = new PopupMenu(HomePageActivity.this, v, Gravity.BOTTOM);
+                    popup.setOnMenuItemClickListener(HomePageActivity.this);
+                    popup.inflate(R.menu.profile_settings);
+                    popup.show();
+                }
+            });
+        }
+        return super.onOptionsItemSelected(item);
+    }
+    @Override
+    public boolean onMenuItemClick(MenuItem item) {
+        Toast toast = Toast.makeText(this, "Selected Item: " +item.getTitle(), LENGTH_SHORT);
+        //toast.setGravity(Gravity.LEFT, 0, 0);
+        toast.show();
+        switch (item.getItemId()) {
+            case R.id.personal_data_item:
+                Intent personalDataIntent = new Intent(this, PersonalActivity.class);
+                startActivity(personalDataIntent);
+                return true;
+            case R.id.settings_item:
+                Intent settingsIntent = new Intent(this, SettingsActivity.class);
+                startActivity(settingsIntent);
+                return true;
+            default:
+                return false;
+        }
+    }
+    //set up posts on home page
+    private void preparePosts() {
+        PostViewModel postViewModel = new PostViewModel();
+        MutableLiveData<List<Post>> mutableLiveData;
+        mutableLiveData = postViewModel.getPosts();
+        mutableLiveData.observeForever( posts -> {
+            personalPosts.add(new Post());
+            if (posts == null) {
+                System.out.println("xxx");
+                return;
+            }
+            int number_of_posts=0;
+            for (Post post : posts) {
+                System.out.println(post);
+                personalPosts.add(post);
+                number_of_posts=number_of_posts+1;
+            }
+            TextView myAwesomeTextView1 = (TextView)findViewById(R.id.myAwesomeTextView1);
+            TextView myAwesomeTextView2 = (TextView)findViewById(R.id.myAwesomeTextView2);
+            TextView myAwesomeTextView3 = (TextView)findViewById(R.id.myAwesomeTextView3);
+            TextView myAwesomeTextView4 = (TextView)findViewById(R.id.myAwesomeTextView4);
+            if (number_of_posts>0){myAwesomeTextView1.setText(personalPosts.get(1).getTextContent());}
+            if (number_of_posts>1){myAwesomeTextView2.setText(personalPosts.get(2).getTextContent());}
+            if (number_of_posts>2){myAwesomeTextView3.setText(personalPosts.get(3).getTextContent());}
+        });
+    }
+
 }

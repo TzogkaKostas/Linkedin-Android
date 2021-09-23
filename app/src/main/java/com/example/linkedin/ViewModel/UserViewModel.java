@@ -41,6 +41,12 @@ public class UserViewModel extends ViewModel {
 		return mutableLiveData;
 	}
 
+	public MutableLiveData<String> updateUser(User user) {
+		mutableLiveData = userRepository.updateUser(user);
+
+		return mutableLiveData;
+	}
+
 	public MutableLiveData<User> getUser(String username, String password) {
 		userResponse = userRepository.getUser(username, password);
 
