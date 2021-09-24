@@ -3,12 +3,16 @@ package com.example.linkedin;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.PopupMenu;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -144,13 +148,53 @@ public class HomePageActivity extends AppCompatActivity implements PopupMenu.OnM
                 personalPosts.add(post);
                 number_of_posts=number_of_posts+1;
             }
-            TextView myAwesomeTextView1 = (TextView)findViewById(R.id.myAwesomeTextView1);
-            TextView myAwesomeTextView2 = (TextView)findViewById(R.id.myAwesomeTextView2);
-            TextView myAwesomeTextView3 = (TextView)findViewById(R.id.myAwesomeTextView3);
-            TextView myAwesomeTextView4 = (TextView)findViewById(R.id.myAwesomeTextView4);
-            if (number_of_posts>0){myAwesomeTextView1.setText(personalPosts.get(1).getTextContent());}
-            if (number_of_posts>1){myAwesomeTextView2.setText(personalPosts.get(2).getTextContent());}
-            if (number_of_posts>2){myAwesomeTextView3.setText(personalPosts.get(3).getTextContent());}
+
+            LinearLayout llMain = findViewById(R.id.rlMain);
+            final int N = number_of_posts; // total number of textviews to add
+            final TextView[] myTextViews = new TextView[N]; // create an empty array;
+            for (int i = 0; i < N; i++) {
+                // create a new textview and a new button
+                final TextView rowTextView = new TextView(this);
+                final Button rowButton = new Button(this);
+                final Button rowButton2 = new Button(this);
+                final Button rowButton3 = new Button(this);
+                // set properties
+                rowTextView.setText(personalPosts.get(i).getTextContent());
+                rowTextView.setTextSize(25);
+                rowButton.setText("react");
+                rowButton.setTextColor(Color.WHITE);
+                rowButton2.setText("see comments");
+                rowButton2.setTextColor(Color.WHITE);
+                rowButton3.setText("comment");
+                rowButton3.setTextColor(Color.WHITE);
+                // add the textview and button to the linearlayout
+                llMain.addView(rowTextView);
+                llMain.addView(rowButton);
+                llMain.addView(rowButton2);
+                llMain.addView(rowButton3);
+                // save a reference to the textview for later
+                myTextViews[i] = rowTextView;
+                //set up OnClickListener
+                rowButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        System.out.println("users that reacted");
+                    }
+                });
+                rowButton2.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        System.out.println("comments");
+                    }
+                });
+                rowButton3.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        System.out.println("add new comment");
+                    }
+                });
+            }
+
         });
     }
 

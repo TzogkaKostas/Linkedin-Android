@@ -6,37 +6,23 @@
     android:layout_height="match_parent"
     tools:context=".HomePageActivity">
 
-       <TextView
-           android:id="@+id/myAwesomeTextView1"
-           android:layout_width="wrap_content"
-           android:layout_height="wrap_content"
-           android:layout_alignParentTop="true"
-           android:text=""
-           android:textSize="30sp" />
-       <TextView
-           android:id="@+id/myAwesomeTextView2"
-           android:layout_width="wrap_content"
-           android:layout_height="wrap_content"
-           android:layout_alignParentTop="true"
-           app:layout_constraintTop_toBottomOf="@+id/myAwesomeTextView1"
-           android:text=""
-           android:textSize="28sp" />
-       <TextView
-           android:id="@+id/myAwesomeTextView3"
-           android:layout_width="wrap_content"
-           android:layout_height="wrap_content"
-           android:layout_alignParentTop="true"
-           app:layout_constraintTop_toBottomOf="@+id/myAwesomeTextView2"
-           android:text=""
-           android:textSize="26sp" />
-       <TextView
-           android:id="@+id/myAwesomeTextView4"
-           android:layout_width="wrap_content"
-           android:layout_height="wrap_content"
-           android:layout_alignParentTop="true"
-           app:layout_constraintTop_toBottomOf="@+id/myAwesomeTextView3"
-           android:text=""
-           android:textSize="24sp" />
+       <LinearLayout
+           android:layout_width="fill_parent"
+           android:layout_height="fill_parent"
+           xmlns:android="http://schemas.android.com/apk/res/android">
+              <ScrollView
+                  android:layout_width="fill_parent"
+                  android:layout_height="wrap_content">
+                     <LinearLayout
+                         android:id="@+id/rlMain"
+                         android:layout_width="match_parent"
+                         android:layout_height="match_parent"
+                         android:layout_margin="16dp"
+                         android:textSize="5sp"
+                         android:orientation="vertical">
+                     </LinearLayout>
+              </ScrollView>
+       </LinearLayout>
        <include
         layout="@layout/home_page_appbar"/>
 </androidx.constraintlayout.widget.ConstraintLayout>
