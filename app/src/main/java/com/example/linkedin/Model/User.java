@@ -93,6 +93,15 @@ public class User {
         this.workingPlace = workingPlace;
     }
 
+    public User(String username, String password, String name, String surname, String workingPosition, String workingPlace) {
+        this.username = username;
+        this.password = password;
+        this.name = name;
+        this.surname = surname;
+        this.workingPosition = workingPosition;
+        this.workingPlace = workingPlace;
+    }
+
     public User(String username, String password) {
         this.username = username;
         this.password = password;

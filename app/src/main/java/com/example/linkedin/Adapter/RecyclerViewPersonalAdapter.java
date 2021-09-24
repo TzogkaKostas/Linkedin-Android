@@ -1,6 +1,8 @@
 package com.example.linkedin.Adapter;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.provider.MediaStore;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -103,7 +105,6 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 			if (isMyProfile()) {
 				profileViewHolder.profileLayout.
 						removeView(profileViewHolder.profileLayout.findViewById(R.id.profileChatButton));
-				return;
 			}
 
 			if (isConnected != null && isConnected) {
@@ -156,9 +157,6 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 		itemViewHolder.relativeLayout.setOnClickListener(new View.OnClickListener() {
 			@Override
 			public void onClick(View view) {
-				Toast.makeText(view.getContext(), "click on item: " + personalItem.getField(),
-						Toast.LENGTH_LONG).show();
-
 				Intent intent = new Intent(view.getContext(), EditPersonalItemActivity.class);
 				intent.putExtra("personalItem", (Serializable) personalItem);
 				view.getContext().startActivity(intent);
@@ -258,11 +256,9 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 
 	private Integer getMyUserId() {
 
-		return 1;
-
-//		SharedPreferences prefs = personalActivity.getSharedPreferences(String.valueOf(R.string.preference_file),
-//						Context.MODE_PRIVATE);
-//		return prefs.getInt(String.valueOf(R.string.userId), -1);
+		SharedPreferences prefs = personalActivity.getSharedPreferences(String.valueOf(R.string.preference_file),
+						Context.MODE_PRIVATE);
+		return prefs.getInt(String.valueOf(R.string.userId), -1);
 	}
 
 	private boolean isMyProfile() {

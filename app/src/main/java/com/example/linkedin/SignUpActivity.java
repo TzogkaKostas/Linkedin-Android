@@ -15,7 +15,7 @@ import com.example.linkedin.ViewModel.UserViewModel;
 
 public class SignUpActivity extends AppCompatActivity {
 	Button signUpButton, signInButton;
-	EditText firstName, lastName, email, password, password2, phoneNumber;
+	EditText firstName, lastName, email, password, password2, workingPosition, workingPlace;
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
@@ -29,7 +29,8 @@ public class SignUpActivity extends AppCompatActivity {
 		email = findViewById(R.id.signUpEmail);
 		password = findViewById(R.id.signUpPassword);
 		password2 = findViewById(R.id.signUpPassword2);
-		phoneNumber = findViewById(R.id.signUpPhone);
+		workingPosition = findViewById(R.id.signUpWorkingPosition);
+		workingPlace = findViewById(R.id.signUpWorkingPlace);
 	}
 
 	public void onClickSignInButton(View view) {
@@ -49,7 +50,9 @@ public class SignUpActivity extends AppCompatActivity {
 						password.getText().toString(),
 						firstName.getText().toString(),
 						lastName.getText().toString(),
-						phoneNumber.getText().toString()));
+						workingPosition.getText().toString(),
+						workingPlace.getText().toString()
+						));
 
 		mutableLiveDataJWT.observeForever( response -> {
 			if (response.equals("NOK")) {
@@ -59,7 +62,7 @@ public class SignUpActivity extends AppCompatActivity {
 				return;
 			}
 
-			Intent intent = new Intent(this, HomePageActivity.class);
+			Intent intent = new Intent(this, MainActivity.class);
 			startActivity(intent);
 		});
 	}

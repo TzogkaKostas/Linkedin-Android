@@ -1,6 +1,8 @@
 package com.example.linkedin;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -18,6 +20,8 @@ import com.example.linkedin.Model.PersonalItem;
 import com.example.linkedin.ViewModel.CertificationViewModel;
 import com.example.linkedin.ViewModel.EducationViewModel;
 import com.example.linkedin.ViewModel.ExperienceViewModel;
+
+import java.io.Serializable;
 
 public class AddPersonalItemActivity extends AppCompatActivity {
 	public static final int profileType = 0;
@@ -99,6 +103,7 @@ public class AddPersonalItemActivity extends AppCompatActivity {
 				System.out.println("save successfully!");
 				Toast.makeText(this, "save successfully", Toast.LENGTH_LONG).show();
 				Intent intent = new Intent(this, PersonalActivity.class);
+				intent.putExtra("userId", (Serializable) getMyUserId());
 				startActivity(intent);
 			}
 			else {
@@ -119,6 +124,7 @@ public class AddPersonalItemActivity extends AppCompatActivity {
 				System.out.println("save successfully!");
 				Toast.makeText(this, "save successfully", Toast.LENGTH_LONG).show();
 				Intent intent = new Intent(this, PersonalActivity.class);
+				intent.putExtra("userId", (Serializable) getMyUserId());
 				startActivity(intent);
 			}
 			else {
@@ -139,6 +145,7 @@ public class AddPersonalItemActivity extends AppCompatActivity {
 				System.out.println("save successfully!");
 				Toast.makeText(this, "save successfully", Toast.LENGTH_LONG).show();
 				Intent intent = new Intent(this, PersonalActivity.class);
+				intent.putExtra("userId", (Serializable) getMyUserId());
 				startActivity(intent);
 			}
 			else {
@@ -149,12 +156,9 @@ public class AddPersonalItemActivity extends AppCompatActivity {
 	}
 
 	private Integer getMyUserId() {
-
-		return 1;
-
-//		SharedPreferences prefs = this.getSharedPreferences(String.valueOf(R.string.preference_file),
-//						Context.MODE_PRIVATE);
-//		return prefs.getInt(String.valueOf(R.string.userId), -1);
+		SharedPreferences prefs = this.getSharedPreferences(String.valueOf(R.string.preference_file),
+						Context.MODE_PRIVATE);
+		return prefs.getInt(String.valueOf(R.string.userId), -1);
 	}
 
 }

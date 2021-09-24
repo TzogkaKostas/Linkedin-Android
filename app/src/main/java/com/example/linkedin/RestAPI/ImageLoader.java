@@ -1,5 +1,7 @@
 package com.example.linkedin.RestAPI;
 
+import android.net.Uri;
+
 import com.example.linkedin.Adapter.RecyclerViewNetworkAdapter;
 import com.example.linkedin.Adapter.RecyclerViewPersonalAdapter;
 import com.squareup.picasso.OkHttp3Downloader;
@@ -52,8 +54,19 @@ public class ImageLoader {
 				})
 				.build();
 
-		Picasso picasso = new Picasso.Builder(profileViewHolder.image.getContext())
-				.downloader(new OkHttp3Downloader(client))
+		Picasso.Builder builder = new Picasso.Builder(profileViewHolder.image.getContext());
+
+		builder.listener(new Picasso.Listener()
+		{
+			@Override
+			public void onImageLoadFailed(Picasso picasso, Uri uri, Exception exception)
+			{
+				exception.printStackTrace();
+				System.out.println(uri);
+			}
+		});
+
+		Picasso picasso = builder.downloader(new OkHttp3Downloader(client))
 				.build();
 
 		picasso.load(imageUri).into(profileViewHolder.image);
@@ -106,8 +119,8 @@ public class ImageLoader {
 
 	}
 
-	private static String getMyJwt() {
-		return "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJwb3N0bWFuIiwiZXhwIjoxNjMyMjg1NDUzfQ.mVIaL2sTrUdrkXgv0G-rCfaefgZMwht9XwLUkwXjp7Z0u4n51hd4I1yqS8ovbtVNQ3JM-DL_ByMk05k1WhBpCg";
+	public static String getMyJwt() {
+		return "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhbGJlcnRvMUBnbWFpbC5jb20iLCJleHAiOjE2MzI5Njg3MTh9.-jy2i6retAWTcY9oBcytiNaLh9JtXpgVVohXTU28TgnwO1V9GB3j1HP1mIL4qrdSokYq8lENxCJMhpjjQ6Jyjw";
 
 //		SharedPreferences prefs =
 //				personalActivity.getSharedPreferences(String.valueOf(R.string.preference_file),

@@ -157,13 +157,10 @@ public class RecyclerViewNetworkAdapter extends RecyclerView.Adapter<RecyclerVie
 	}
 
 	private Integer getMyUserId() {
-
-		return 1;
-
-//		SharedPreferences prefs =
-//				networkActivity.getSharedPreferences(String.valueOf(R.string.preference_file),
-//						Context.MODE_PRIVATE);
-//		return prefs.getInt(String.valueOf(R.string.userId), -1);
+		SharedPreferences prefs =
+				networkActivity.getSharedPreferences(String.valueOf(R.string.preference_file),
+						Context.MODE_PRIVATE);
+		return prefs.getInt(String.valueOf(R.string.userId), -1);
 	}
 
 }

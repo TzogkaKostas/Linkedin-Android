@@ -1,5 +1,8 @@
 package com.example.linkedin;
 
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -45,11 +48,13 @@ public class AddJobItemActivity  extends AppCompatActivity {
 
 		saveResponse.observeForever( response -> {
 			if (response.equals("OK")) {
-				System.out.println("save successfully!");
+				System.out.println("save job successfully!");
 				Toast.makeText(this, "save successfully", Toast.LENGTH_LONG).show();
+				Intent intent = new Intent(this, JobActivity.class);
+				startActivity(intent);
 			}
 			else {
-				System.out.println("save failed");
+				System.out.println("save job failed");
 				Toast.makeText(this, "save failed...", Toast.LENGTH_LONG).show();
 			}
 		});
@@ -58,11 +63,9 @@ public class AddJobItemActivity  extends AppCompatActivity {
 
 	private Integer getMyUserId() {
 
-		return 1;
-
-//		SharedPreferences prefs = this.getSharedPreferences(String.valueOf(R.string.preference_file),
-//						Context.MODE_PRIVATE);
-//		return prefs.getInt(String.valueOf(R.string.userId), -1);
+		SharedPreferences prefs = this.getSharedPreferences(String.valueOf(R.string.preference_file),
+						Context.MODE_PRIVATE);
+		return prefs.getInt(String.valueOf(R.string.userId), -1);
 	}
 
 }

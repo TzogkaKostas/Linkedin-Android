@@ -1,6 +1,8 @@
 package com.example.linkedin;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
@@ -144,7 +146,7 @@ public class PersonalActivity extends AppCompatActivity {
 		switch(requestCode) {
 			case 0:
 			case 1:
-				if(resultCode == RESULT_OK){
+				if(resultCode == RESULT_OK) {
 					File file = new File(getRealPathFromURI(imageReturnedIntent.getData()));
 
 					RequestBody requestFile =
@@ -155,7 +157,10 @@ public class PersonalActivity extends AppCompatActivity {
 									requestFile);
 
 					UserViewModel userViewModel = new UserViewModel();
-					userViewModel.saveUserImage(1, multipartBody);
+					userViewModel.saveUserImage(getMyUserId(), multipartBody);
+
+					Intent intent = new Intent(this, HomePageActivity.class);
+					startActivity(intent);
 				}
 
 				break;
@@ -164,7 +169,8 @@ public class PersonalActivity extends AppCompatActivity {
 
 	private String getRealPathFromURI(Uri contentURI) {
 		String result;
-		Cursor cursor = getContentResolver().query(contentURI, null, null, null, null);
+		Cursor cursor = getContentResolver().query(contentURI, null, null,
+				null, null);
 		if (cursor == null) { // Source is Dropbox or other similar local file path
 			result = contentURI.getPath();
 		} else {
@@ -173,6 +179,9 @@ public class PersonalActivity extends AppCompatActivity {
 			result = cursor.getString(idx);
 			cursor.close();
 		}
+
+		System.out.println(result);
+
 		return result;
 	}
 
@@ -195,11 +204,9 @@ public class PersonalActivity extends AppCompatActivity {
 
 	private Integer getMyUserId() {
 
-		return 1;
-
-//		SharedPreferences prefs = this.getSharedPreferences(String.valueOf(R.string.preference_file),
-//						Context.MODE_PRIVATE);
-//		return prefs.getInt(String.valueOf(R.string.userId), -1);
+		SharedPreferences prefs = this.getSharedPreferences(String.valueOf(R.string.preference_file),
+						Context.MODE_PRIVATE);
+		return prefs.getInt(String.valueOf(R.string.userId), -1);
 	}
 
 	private void FindIfIsConnected() {

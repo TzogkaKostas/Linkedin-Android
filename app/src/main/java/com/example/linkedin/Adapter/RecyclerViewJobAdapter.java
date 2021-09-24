@@ -1,6 +1,8 @@
 package com.example.linkedin.Adapter;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -179,12 +181,11 @@ public class RecyclerViewJobAdapter extends RecyclerView.Adapter<RecyclerView.Vi
 
 	private Integer getMyUserId() {
 
-		return 1;
 
-//		SharedPreferences prefs =
-//				networkActivity.getSharedPreferences(String.valueOf(R.string.preference_file),
-//						Context.MODE_PRIVATE);
-//		return prefs.getInt(String.valueOf(R.string.userId), -1);
+		SharedPreferences prefs =
+				jobActivity.getSharedPreferences(String.valueOf(R.string.preference_file),
+						Context.MODE_PRIVATE);
+		return prefs.getInt(String.valueOf(R.string.userId), -1);
 	}
 
 }

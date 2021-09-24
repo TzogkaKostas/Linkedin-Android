@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android" >
     <item android:id="@+id/personal_data_item"
-        android:title="Προσωπικά Στοιχεία"/>
+        android:title="Personal info"/>
     <item android:id="@+id/settings_item"
-        android:title="Ρυθμίσεις" />
+        android:title="Settings" />
 </menu>

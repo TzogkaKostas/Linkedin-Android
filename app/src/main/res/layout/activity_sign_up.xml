@@ -27,13 +27,13 @@
             android:id="@+id/signUpButton"
             android:layout_width="197dp"
             android:layout_height="75dp"
-            android:layout_marginTop="72dp"
+            android:layout_marginTop="56dp"
             android:onClick="onClickSignUpButton"
             android:text="Continue"
             app:backgroundTint="#2867B2"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/signUpPhone" />
+            app:layout_constraintTop_toBottomOf="@+id/signUpWorkingPlace" />
 
         <Button
             android:id="@+id/signInButton"
@@ -134,17 +134,28 @@
             app:layout_constraintTop_toBottomOf="@+id/signUpPassword" />
 
         <EditText
-            android:id="@+id/signUpPhone"
+            android:id="@+id/signUpWorkingPosition"
             android:layout_width="375dp"
             android:layout_height="50dp"
             android:layout_marginStart="16dp"
             android:layout_marginLeft="16dp"
             android:layout_marginTop="18dp"
             android:ems="10"
-            android:hint="@android:string/emptyPhoneNumber"
-            android:inputType="phone"
+            android:hint="Working Position"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/signUpPassword2" />
+
+        <EditText
+            android:id="@+id/signUpWorkingPlace"
+            android:layout_width="375dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="18dp"
+            android:ems="10"
+            android:hint="Working Place"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/signUpWorkingPosition" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>
