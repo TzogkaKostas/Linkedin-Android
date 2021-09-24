@@ -103,6 +103,13 @@ public class RecyclerViewJobAdapter extends RecyclerView.Adapter<RecyclerView.Vi
 				});
 			}
 
+			if (areMyJobs) {
+				jobItemViewHolder.constraintLayout.removeView(
+						jobItemViewHolder.constraintLayout.findViewById(R.id.jobApplyButton));
+				return;
+			}
+
+
 			jobItemViewHolder.applyButton.setOnClickListener(new View.OnClickListener() {
 				@Override
 				public void onClick(View view) {

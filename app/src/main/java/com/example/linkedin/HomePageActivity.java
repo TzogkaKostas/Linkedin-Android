@@ -18,6 +18,7 @@ import androidx.lifecycle.MutableLiveData;
 import com.example.linkedin.Model.Post;
 import com.example.linkedin.ViewModel.PostViewModel;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -61,12 +62,13 @@ public class HomePageActivity extends AppCompatActivity implements PopupMenu.OnM
     };
 
     public void onClickAds(View view) {
-        Intent intent = new Intent(this, SignUpActivity.class);
+        Intent intent = new Intent(this, JobActivity.class);
         startActivity(intent);
+
     };
 
     public void onClickNews(View view) {
-        Intent intent = new Intent(this, JobActivity.class);
+        Intent intent = new Intent(this, SignUpActivity.class);
         startActivity(intent);
     };
     // Set up upper bar:
@@ -104,6 +106,7 @@ public class HomePageActivity extends AppCompatActivity implements PopupMenu.OnM
         switch (item.getItemId()) {
             case R.id.personal_data_item:
                 Intent personalDataIntent = new Intent(this, PersonalActivity.class);
+                personalDataIntent.putExtra("userId", (Serializable) getMyUserId());
                 startActivity(personalDataIntent);
                 return true;
             case R.id.settings_item:
@@ -139,6 +142,15 @@ public class HomePageActivity extends AppCompatActivity implements PopupMenu.OnM
             if (number_of_posts>1){myAwesomeTextView2.setText(personalPosts.get(2).getTextContent());}
             if (number_of_posts>2){myAwesomeTextView3.setText(personalPosts.get(3).getTextContent());}
         });
+    }
+
+    private Integer getMyUserId() {
+
+        return 1;
+
+//		SharedPreferences prefs = this.getSharedPreferences(String.valueOf(R.string.preference_file),
+//						Context.MODE_PRIVATE);
+//		return prefs.getInt(String.valueOf(R.string.userId), -1);
     }
 
 }
