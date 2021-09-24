@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModel;
 
 import com.example.linkedin.Model.Certification;
 import com.example.linkedin.Model.Chat;
+import com.example.linkedin.Model.Connection;
 import com.example.linkedin.Model.Message;
 import com.example.linkedin.Model.Request;
 import com.example.linkedin.Model.User;
@@ -113,6 +114,23 @@ public class UserViewModel extends ViewModel {
 	public MutableLiveData<List<User>> getChatUsers(Integer userId) {
 		connections = userRepository.getChatUsers(userId);
 		return connections;
+	}
+
+	public MutableLiveData<List<User>> getRequests(Integer userId) {
+		connections = userRepository.getRequests(userId);
+		return connections;
+	}
+
+	public MutableLiveData<String> saveConnection(Connection connection) {
+		mutableLiveData = userRepository.saveConnection(connection);
+
+		return mutableLiveData;
+	}
+
+	public MutableLiveData<String> deleteRequest(Request request) {
+		mutableLiveData = userRepository.deleteRequest(request);
+
+		return mutableLiveData;
 	}
 
 }

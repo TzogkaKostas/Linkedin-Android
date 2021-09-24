@@ -68,7 +68,8 @@ public class HomePageActivity extends AppCompatActivity implements PopupMenu.OnM
     };
 
     public void onClickNews(View view) {
-        Intent intent = new Intent(this, SignUpActivity.class);
+        Intent intent = new Intent(this, NotificationActivity.class);
+        intent.putExtra("userId", (Serializable) getMyUserId());
         startActivity(intent);
     };
     // Set up upper bar:

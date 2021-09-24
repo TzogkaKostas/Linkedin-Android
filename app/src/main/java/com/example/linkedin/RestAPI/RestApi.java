@@ -3,6 +3,7 @@ package com.example.linkedin.RestAPI;
 import com.example.linkedin.Model.Application;
 import com.example.linkedin.Model.Certification;
 import com.example.linkedin.Model.Chat;
+import com.example.linkedin.Model.Connection;
 import com.example.linkedin.Model.Education;
 import com.example.linkedin.Model.Experience;
 import com.example.linkedin.Model.Job;
@@ -14,7 +15,6 @@ import com.example.linkedin.Model.User;
 import java.util.List;
 import java.util.SplittableRandom;
 
-import okhttp3.Connection;
 import okhttp3.MultipartBody;
 import okhttp3.ResponseBody;
 import retrofit2.Call;
@@ -93,6 +93,15 @@ public interface RestApi {
 
 	@POST("network/request")
 	Call<ResponseBody> connectionRequest(@Body Request request);
+
+	@GET("network/{userId}/incoming_requests")
+	Call<List<User>> getRequests(@Path("userId") Integer userId);
+
+	@POST("network/connection")
+	Call<ResponseBody> saveConnection(@Body Connection connection);
+
+	@POST("network/incoming_request")
+	Call<ResponseBody> deleteRequest(@Body Request request);
 
 
 	@GET("job/{userId}")

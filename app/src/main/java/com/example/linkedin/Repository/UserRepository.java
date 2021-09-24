@@ -4,6 +4,7 @@ package com.example.linkedin.Repository;
 import androidx.lifecycle.MutableLiveData;
 
 import com.example.linkedin.Model.Chat;
+import com.example.linkedin.Model.Connection;
 import com.example.linkedin.Model.Message;
 import com.example.linkedin.Model.Request;
 import com.example.linkedin.Model.User;
@@ -425,6 +426,92 @@ public class UserRepository {
 		});
 
 		return connections;
+	}
+
+	public MutableLiveData<List<User>> getRequests(Integer userId) {
+
+		RestApi apiService = RestClient.getClient().create(RestApi.class);
+
+		apiService.getRequests(userId).enqueue(new Callback<List<User>>() {
+			@Override
+			public void onResponse(Call<List<User>> call, Response<List<User>> response) {
+				System.out.println("on success");
+				System.out.println(response.body());
+				connections.setValue(response.body());
+			}
+
+			@Override
+			public void onFailure(Call<List<User>> call, Throwable t) {
+				System.out.println("on failure");
+				if (t.getCause() != null)
+					System.out.println("on failure" + t.getCause().toString());
+
+				if (t instanceof HttpException) {
+					HttpException response = (HttpException) t;
+					int code = response.code();
+					System.out.println(response.message());
+					System.out.println(code);
+				}
+			}
+		});
+
+		return connections;
+	}
+
+	public MutableLiveData<String> saveConnection(Connection connection) {
+
+		RestApi apiService = RestClient.getClient().create(RestApi.class);
+
+		apiService.saveConnection(connection).enqueue(new Callback<ResponseBody>() {
+			@Override
+			public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+				if (response.isSuccessful()) {
+					saveResponse.setValue("OK");
+				} else {
+					saveResponse.setValue("NOK");
+					try {
+						System.out.println(response.errorBody().string());
+					} catch (IOException e) {
+						e.printStackTrace();
+					}
+				}
+			}
+
+			@Override
+			public void onFailure(Call<ResponseBody> call, Throwable t) {
+				System.out.println("failure: " + t.getMessage());
+			}
+		});
+
+		return saveResponse;
+	}
+
+	public MutableLiveData<String> deleteRequest(Request request) {
+
+		RestApi apiService = RestClient.getClient().create(RestApi.class);
+
+		apiService.deleteRequest(request).enqueue(new Callback<ResponseBody>() {
+			@Override
+			public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+				if (response.isSuccessful()) {
+					saveResponse.setValue("OK");
+				} else {
+					saveResponse.setValue("NOK");
+					try {
+						System.out.println(response.errorBody().string());
+					} catch (IOException e) {
+						e.printStackTrace();
+					}
+				}
+			}
+
+			@Override
+			public void onFailure(Call<ResponseBody> call, Throwable t) {
+				System.out.println("failure: " + t.getMessage());
+			}
+		});
+
+		return saveResponse;
 	}
 
 }

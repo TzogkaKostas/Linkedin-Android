@@ -5,7 +5,6 @@
     android:gravity="left|start">
     <item
         android:id="@+id/profile"
-        android:icon="@drawable/user"
         app:showAsAction="ifRoom|withText"
         android:title="Profile">
     </item>
