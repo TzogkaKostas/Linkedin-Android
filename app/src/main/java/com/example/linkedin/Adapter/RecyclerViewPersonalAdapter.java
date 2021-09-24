@@ -18,6 +18,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.linkedin.AddPersonalItemActivity;
+import com.example.linkedin.ChatActivity;
 import com.example.linkedin.EditPersonalItemActivity;
 import com.example.linkedin.HomePageActivity;
 import com.example.linkedin.Model.Experience;
@@ -111,7 +112,8 @@ public class RecyclerViewPersonalAdapter extends RecyclerView.Adapter<RecyclerVi
 				profileViewHolder.chatButton.setOnClickListener(new View.OnClickListener() {
 					@Override
 					public void onClick(View view) {
-						Intent intent = new Intent(view.getContext(), HomePageActivity.class);
+						Intent intent = new Intent(view.getContext(), ChatActivity.class);
+						intent.putExtra("chatUserId", (Serializable) user.getUserId());
 						view.getContext().startActivity(intent);
 					}
 				});

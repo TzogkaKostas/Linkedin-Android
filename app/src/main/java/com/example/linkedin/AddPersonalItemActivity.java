@@ -67,8 +67,6 @@ public class AddPersonalItemActivity extends AppCompatActivity {
 	}
 
 	public void onClickAddBackButton(View view) {
-		Toast.makeText(view.getContext(), "click back", Toast.LENGTH_LONG).show();
-
 		Intent intent = new Intent(this, PersonalActivity.class);
 		intent.putExtra("userId", getMyUserId());
 		startActivity(intent);

@@ -3,6 +3,8 @@ package com.example.linkedin.Repository;
 
 import androidx.lifecycle.MutableLiveData;
 
+import com.example.linkedin.Model.Chat;
+import com.example.linkedin.Model.Message;
 import com.example.linkedin.Model.Request;
 import com.example.linkedin.Model.User;
 import com.example.linkedin.RestAPI.RestApi;
@@ -20,16 +22,20 @@ import retrofit2.Response;
 
 public class UserRepository {
 	MutableLiveData<String> saveResponse;
+	MutableLiveData<Chat> chatResponse;
 	MutableLiveData<Boolean> isConnectedResponse;
 	MutableLiveData<User> userResponse;
 	MutableLiveData<ResponseBody> imageResponse;
 	MutableLiveData<List<User>> connections;
+	MutableLiveData<List<Message>> messages;
 
 	public UserRepository() {
 		saveResponse = new MutableLiveData<>();
 		userResponse = new MutableLiveData<>();
+		chatResponse = new MutableLiveData<>();
 		imageResponse = new MutableLiveData<>();
 		connections = new MutableLiveData<>();
+		messages = new MutableLiveData<>();
 		isConnectedResponse = new MutableLiveData<>();
 	}
 
@@ -40,12 +46,11 @@ public class UserRepository {
 		apiService.login(user).enqueue(new Callback<Void>() {
 			@Override
 			public void onResponse(Call<Void> call, Response<Void> response) {
-				if ( response.isSuccessful() &&
+				if (response.isSuccessful() &&
 						response.headers().get("Authorization") != null) {
 					saveResponse.setValue(response.headers().get("Authorization").
 							substring("Bearer ".length()));
-				}
-				else {
+				} else {
 					saveResponse.setValue("");
 				}
 			}
@@ -53,7 +58,7 @@ public class UserRepository {
 			@Override
 			public void onFailure(Call<Void> call, Throwable t) {
 				if (t instanceof HttpException) {
-					HttpException response = (HttpException)t;
+					HttpException response = (HttpException) t;
 					System.out.println(response.message());
 				}
 			}
@@ -71,8 +76,7 @@ public class UserRepository {
 			public void onResponse(Call<Void> call, Response<Void> response) {
 				if (response.isSuccessful()) {
 					saveResponse.setValue("OK");
-				}
-				else {
+				} else {
 					saveResponse.setValue("NOK");
 				}
 			}
@@ -80,7 +84,7 @@ public class UserRepository {
 			@Override
 			public void onFailure(Call<Void> call, Throwable t) {
 				if (t instanceof HttpException) {
-					HttpException response = (HttpException)t;
+					HttpException response = (HttpException) t;
 					System.out.println(response.message());
 				}
 			}
@@ -108,7 +112,7 @@ public class UserRepository {
 					System.out.println("on failure" + t.getCause().toString());
 
 				if (t instanceof HttpException) {
-					HttpException response = (HttpException)t;
+					HttpException response = (HttpException) t;
 					int code = response.code();
 					System.out.println(response.message());
 					System.out.println(code);
@@ -127,22 +131,24 @@ public class UserRepository {
 			public void onResponse(Call<Void> call, Response<Void> response) {
 				if (response.isSuccessful()) {
 					saveResponse.setValue("OK");
-				}
-				else {
+				} else {
 					saveResponse.setValue("NOK");
 				}
 				System.out.println(response.message());
 			}
+
 			@Override
 			public void onFailure(Call<Void> call, Throwable t) {
 				if (t instanceof HttpException) {
-					HttpException response = (HttpException)t;
+					HttpException response = (HttpException) t;
 					System.out.println(response.message());
 				}
 			}
 		});
 		return saveResponse;
-	};
+	}
+
+	;
 
 	public MutableLiveData<User> getUser(Integer userId) {
 
@@ -165,7 +171,7 @@ public class UserRepository {
 					System.out.println("on failure" + t.getCause().toString());
 
 				if (t instanceof HttpException) {
-					HttpException response = (HttpException)t;
+					HttpException response = (HttpException) t;
 					int code = response.code();
 					System.out.println(response.message());
 					System.out.println(code);
@@ -176,7 +182,7 @@ public class UserRepository {
 		return userResponse;
 	}
 
-	public MutableLiveData<ResponseBody> saveUserImage(Integer userId,  MultipartBody.Part part) {
+	public MutableLiveData<ResponseBody> saveUserImage(Integer userId, MultipartBody.Part part) {
 
 		RestApi apiService = RestClient.getClient().create(RestApi.class);
 
@@ -214,7 +220,7 @@ public class UserRepository {
 					System.out.println("on failure" + t.getCause().toString());
 
 				if (t instanceof HttpException) {
-					HttpException response = (HttpException)t;
+					HttpException response = (HttpException) t;
 					int code = response.code();
 					System.out.println(response.message());
 					System.out.println(code);
@@ -244,7 +250,7 @@ public class UserRepository {
 					System.out.println("on failure" + t.getCause().toString());
 
 				if (t instanceof HttpException) {
-					HttpException response = (HttpException)t;
+					HttpException response = (HttpException) t;
 					int code = response.code();
 					System.out.println(response.message());
 					System.out.println(code);
@@ -268,7 +274,7 @@ public class UserRepository {
 			@Override
 			public void onFailure(Call<Boolean> call, Throwable t) {
 				if (t instanceof HttpException) {
-					HttpException response = (HttpException)t;
+					HttpException response = (HttpException) t;
 					System.out.println(response.message());
 				}
 			}
@@ -286,8 +292,7 @@ public class UserRepository {
 			public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
 				if (response.isSuccessful()) {
 					saveResponse.setValue("OK");
-				}
-				else {
+				} else {
 					saveResponse.setValue("NOK");
 					try {
 						System.out.println(response.errorBody().string());
@@ -304,6 +309,122 @@ public class UserRepository {
 		});
 
 		return saveResponse;
+	}
+
+	public MutableLiveData<String> saveChat(Chat chat) {
+
+		RestApi apiService = RestClient.getClient().create(RestApi.class);
+
+		apiService.saveChat(chat).enqueue(new Callback<ResponseBody>() {
+			@Override
+			public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+				if (response.isSuccessful()) {
+					saveResponse.setValue("OK");
+				} else {
+					saveResponse.setValue("NOK");
+					try {
+						System.out.println(response.errorBody().string());
+					} catch (IOException e) {
+						e.printStackTrace();
+					}
+				}
+			}
+
+			@Override
+			public void onFailure(Call<ResponseBody> call, Throwable t) {
+				System.out.println("failure: " + t.getMessage());
+			}
+		});
+
+		return saveResponse;
+	}
+
+	public MutableLiveData<List<Message>> getMessages(Integer userIdA, Integer userIdB) {
+
+		RestApi apiService = RestClient.getClient().create(RestApi.class);
+
+		apiService.getUserMessages(userIdA, userIdB).enqueue(new Callback<List<Message>>() {
+			@Override
+			public void onResponse(Call<List<Message>> call, Response<List<Message>> response) {
+				System.out.println("on success");
+				System.out.println(response.body());
+				messages.setValue(response.body());
+			}
+
+			@Override
+			public void onFailure(Call<List<Message>> call, Throwable t) {
+				System.out.println("on failure");
+				if (t.getCause() != null)
+					System.out.println("on failure" + t.getCause().toString());
+
+				if (t instanceof HttpException) {
+					HttpException response = (HttpException) t;
+					int code = response.code();
+					System.out.println(response.message());
+					System.out.println(code);
+				}
+			}
+		});
+
+		return messages;
+	}
+
+	public MutableLiveData<String> saveMessage(Message message) {
+
+		RestApi apiService = RestClient.getClient().create(RestApi.class);
+
+		apiService.saveMessage(message).enqueue(new Callback<ResponseBody>() {
+			@Override
+			public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+				if (response.isSuccessful()) {
+					saveResponse.setValue("OK");
+				} else {
+					saveResponse.setValue("NOK");
+					try {
+						System.out.println(response.errorBody().string());
+					} catch (IOException e) {
+						e.printStackTrace();
+					}
+				}
+			}
+
+			@Override
+			public void onFailure(Call<ResponseBody> call, Throwable t) {
+				System.out.println("failure: " + t.getMessage());
+			}
+		});
+
+		return saveResponse;
+	}
+
+	public MutableLiveData<List<User>> getChatUsers(Integer userId) {
+
+		RestApi apiService = RestClient.getClient().create(RestApi.class);
+
+		apiService.getChatUsers(userId).enqueue(new Callback<List<User>>() {
+			@Override
+			public void onResponse(Call<List<User>> call, Response<List<User>> response) {
+				System.out.println("on success");
+				System.out.println(response.body());
+				connections.setValue(response.body());
+			}
+
+			@Override
+			public void onFailure(Call<List<User>> call, Throwable t) {
+				System.out.println("on failure");
+				if (t.getCause() != null)
+					System.out.println("on failure" + t.getCause().toString());
+
+				if (t instanceof HttpException) {
+					HttpException response = (HttpException) t;
+					int code = response.code();
+					System.out.println(response.message());
+					System.out.println(code);
+				}
+			}
+		});
+
+		return connections;
 	}
 
 }

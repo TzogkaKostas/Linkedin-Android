@@ -96,13 +96,16 @@ public class HomePageActivity extends AppCompatActivity implements PopupMenu.OnM
                 }
             });
         }
+        if (id == R.id.chats) {
+            Intent intent = new Intent(this, NetworkActivity.class);
+            intent.putExtra("chat", (Serializable) true);
+            startActivity(intent);
+        }
         return super.onOptionsItemSelected(item);
     }
     @Override
     public boolean onMenuItemClick(MenuItem item) {
-        Toast toast = Toast.makeText(this, "Selected Item: " +item.getTitle(), LENGTH_SHORT);
         //toast.setGravity(Gravity.LEFT, 0, 0);
-        toast.show();
         switch (item.getItemId()) {
             case R.id.personal_data_item:
                 Intent personalDataIntent = new Intent(this, PersonalActivity.class);

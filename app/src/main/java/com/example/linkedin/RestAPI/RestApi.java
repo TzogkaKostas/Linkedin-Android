@@ -2,9 +2,11 @@ package com.example.linkedin.RestAPI;
 
 import com.example.linkedin.Model.Application;
 import com.example.linkedin.Model.Certification;
+import com.example.linkedin.Model.Chat;
 import com.example.linkedin.Model.Education;
 import com.example.linkedin.Model.Experience;
 import com.example.linkedin.Model.Job;
+import com.example.linkedin.Model.Message;
 import com.example.linkedin.Model.Post;
 import com.example.linkedin.Model.Request;
 import com.example.linkedin.Model.User;
@@ -92,6 +94,7 @@ public interface RestApi {
 	@POST("network/request")
 	Call<ResponseBody> connectionRequest(@Body Request request);
 
+
 	@GET("job/{userId}")
 	Call<List<Job>> getJobs(@Path("userId") Integer userId);
 
@@ -107,6 +110,7 @@ public interface RestApi {
 	@GET("job/application/{jobId}")
 	Call<List<User>> getJobApplications(@Path("jobId") Integer jobId);
 
+
 	@PATCH("user")
 	Call<Void> updateUser(@Body User user);
 
@@ -115,5 +119,19 @@ public interface RestApi {
 
 	@GET("post/1")
 	Call<List<Post>> getPosts();
+
+
+	@POST("chat")
+	Call<ResponseBody> saveChat(@Body Chat chat);
+
+	@GET("chat/messages/{userIdA}/{userIdB}")
+	Call<List<Message>> getUserMessages(@Path("userIdA") Integer userIdA,
+	                                    @Path("userIdB") Integer userIdB);
+
+	@POST("chat/message")
+	Call<ResponseBody> saveMessage(@Body Message message);
+
+	@GET("chat/users/{userId}")
+	Call<List<User>> getChatUsers(@Path("userId") Integer userId);
 
 }

@@ -8,6 +8,15 @@ public class Message {
 	private Integer userIdReceiver;
 	private Integer chatId;
 
+	public Message(String messageText, Integer userIdSender, Integer userIdReceiver) {
+		this.messageText = messageText;
+		this.userIdSender = userIdSender;
+		this.userIdReceiver = userIdReceiver;
+	}
+
+	public Message() {
+	}
+
 	public Integer getMessageId() {
 		return messageId;
 	}

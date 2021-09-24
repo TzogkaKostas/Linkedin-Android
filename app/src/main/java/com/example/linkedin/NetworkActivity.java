@@ -24,6 +24,7 @@ public class NetworkActivity extends AppCompatActivity {
 	private RecyclerViewNetworkAdapter recyclerViewNetworkAdapter;
 	private List<User> networkUsers;
 	private String query;
+	private Boolean chatFlag;
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
@@ -33,6 +34,8 @@ public class NetworkActivity extends AppCompatActivity {
 		recyclerView = findViewById(R.id.networkRecycleView);
 
 		query = (String) getIntent().getSerializableExtra("query");
+		chatFlag = (Boolean) getIntent().getSerializableExtra("chat") != null;
+
 
 		prepareNetwork();
 	}
@@ -54,10 +57,17 @@ public class NetworkActivity extends AppCompatActivity {
 
 		MutableLiveData<List<User>> connectionsLiveData;
 
-		if (query != null)
-			connectionsLiveData = userViewModel.searchUsers(query);
-		else
-			connectionsLiveData = userViewModel.getConnections(getMyUserId());
+		System.out.println(chatFlag);
+
+		if (!chatFlag) {
+			if (query != null)
+				connectionsLiveData = userViewModel.searchUsers(query);
+			else
+				connectionsLiveData = userViewModel.getConnections(getMyUserId());
+		}
+		else {
+			connectionsLiveData = userViewModel.getChatUsers(getMyUserId());
+		}
 
 		connectionsLiveData.observeForever( networkUsersLiveData -> {
 

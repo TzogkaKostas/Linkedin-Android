@@ -8,6 +8,8 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.example.linkedin.Model.Certification;
+import com.example.linkedin.Model.Chat;
+import com.example.linkedin.Model.Message;
 import com.example.linkedin.Model.Request;
 import com.example.linkedin.Model.User;
 import com.example.linkedin.Repository.UserRepository;
@@ -23,7 +25,10 @@ public class UserViewModel extends ViewModel {
 	private MutableLiveData<User> userResponse;
 	private MutableLiveData<Boolean> isConnectedResponse;
 	private MutableLiveData<ResponseBody> imageResponse, connectionRequestResponse;
+	private MutableLiveData<String> saveResponse;
+	private MutableLiveData<Chat> chatResponse;
 	MutableLiveData<List<User>> connections;
+	MutableLiveData<List<Message>> messages;
 
 	public UserViewModel(){
 		userRepository = new UserRepository();
@@ -84,6 +89,30 @@ public class UserViewModel extends ViewModel {
 	public MutableLiveData<String> connectionRequest(Request request) {
 		mutableLiveData = userRepository.connectionRequest(request);
 		return mutableLiveData;
+	}
+
+	public MutableLiveData<String> saveChat(Chat chat) {
+		mutableLiveData = userRepository.saveChat(chat);
+
+		return mutableLiveData;
+	}
+
+	public MutableLiveData<List<Message>> getMessages(Integer userIdA, Integer userIdB) {
+		messages = userRepository.getMessages(userIdA, userIdB);
+
+		return messages;
+	}
+
+	public MutableLiveData<String> saveMessage(Message message) {
+		mutableLiveData = userRepository.saveMessage(message);
+
+		return mutableLiveData;
+	}
+
+
+	public MutableLiveData<List<User>> getChatUsers(Integer userId) {
+		connections = userRepository.getChatUsers(userId);
+		return connections;
 	}
 
 }

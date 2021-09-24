@@ -53,7 +53,6 @@ public class EditPersonalItemActivity extends AppCompatActivity {
 	}
 
 	public void onClickDeleteButton(View view) {
-		Toast.makeText(view.getContext(), "click delete", Toast.LENGTH_LONG).show();
 
 		if (personalItem.getItemType() == experienceType)
 			deleteExperience(personalItem.getExperience().getExperienceId());
@@ -76,7 +75,6 @@ public class EditPersonalItemActivity extends AppCompatActivity {
 	}
 
 	public void onClickEditBackButton(View view) {
-		Toast.makeText(view.getContext(), "click back", Toast.LENGTH_LONG).show();
 
 		Intent intent = new Intent(this, PersonalActivity.class);
 		intent.putExtra("userId", getMyUserId());
