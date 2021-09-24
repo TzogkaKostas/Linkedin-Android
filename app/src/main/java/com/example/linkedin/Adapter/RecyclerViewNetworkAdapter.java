@@ -63,13 +63,9 @@ public class RecyclerViewNetworkAdapter extends RecyclerView.Adapter<RecyclerVie
 	public void onBindViewHolder(RecyclerView.ViewHolder holder,
 	                             final int position) {
 
-		System.out.println("isApplicationsPage222" + isApplicationsPage);
-
 		if (holder instanceof RecyclerViewNetworkAdapter.SearchViewHolder) {
 			RecyclerViewNetworkAdapter.SearchViewHolder searchViewHolder =
 					(RecyclerViewNetworkAdapter.SearchViewHolder) holder;
-
-			System.out.println("isApplicationsPage22233" + isApplicationsPage);
 
 			if (isApplicationsPage) {
 				searchViewHolder.constraintLayout.
