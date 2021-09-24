@@ -3,6 +3,7 @@ package com.example.linkedin.RestAPI;
 import com.example.linkedin.Model.Application;
 import com.example.linkedin.Model.Certification;
 import com.example.linkedin.Model.Chat;
+import com.example.linkedin.Model.Comment;
 import com.example.linkedin.Model.Connection;
 import com.example.linkedin.Model.Education;
 import com.example.linkedin.Model.Experience;
@@ -129,6 +130,11 @@ public interface RestApi {
 	@GET("post/1")
 	Call<List<Post>> getPosts();
 
+	@GET("post/{postId}/comments")
+	Call<List<Comment>> getComments(@Path("postId") Integer postId);
+
+	@GET("post/{postId}/comments")
+	Call<List<User>> getReactionUsers(@Path("postId") Integer postId);
 
 	@POST("chat")
 	Call<ResponseBody> saveChat(@Body Chat chat);

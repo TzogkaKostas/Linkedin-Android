@@ -102,6 +102,12 @@ public class HomePageActivity extends AppCompatActivity implements PopupMenu.OnM
             intent.putExtra("chat", (Serializable) true);
             startActivity(intent);
         }
+
+        if (id == R.id.search) {
+            Intent intent = new Intent(this, MainActivity.class);
+            startActivity(intent);
+        }
+
         return super.onOptionsItemSelected(item);
     }
     @Override

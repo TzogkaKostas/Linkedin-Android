@@ -3,7 +3,10 @@ package com.example.linkedin.Repository;
 
 import androidx.lifecycle.MutableLiveData;
 
+import com.example.linkedin.Model.Comment;
+import com.example.linkedin.Model.Job;
 import com.example.linkedin.Model.Post;
+import com.example.linkedin.Model.User;
 import com.example.linkedin.RestAPI.RestApi;
 import com.example.linkedin.RestAPI.RestClient;
 
@@ -16,9 +19,13 @@ import retrofit2.Response;
 
 public class PostRepository {
     MutableLiveData<String> mutableLiveResponse;
+    MutableLiveData<List<Comment>> comments;
+    MutableLiveData<List<User>> users;
 
     public PostRepository() {
         mutableLiveResponse = new MutableLiveData<>();
+        comments = new MutableLiveData<>();
+        users = new MutableLiveData<>();
     }
 
     public MutableLiveData<String> savePost(Post post) {
@@ -75,6 +82,64 @@ public class PostRepository {
         });
 
         return posts;
+    }
+
+    public MutableLiveData<List<Comment>> getComments(Integer postId) {
+
+        RestApi apiService = RestClient.getClient().create(RestApi.class);
+
+        apiService.getComments(postId).enqueue(new Callback<List<Comment>>() {
+            @Override
+            public void onResponse(Call<List<Comment>> call, Response<List<Comment>> response) {
+                System.out.println("on success");
+                comments.setValue(response.body());
+            }
+
+            @Override
+            public void onFailure(Call<List<Comment>> call, Throwable t) {
+                System.out.println("on failure");
+                if (t.getCause() != null)
+                    System.out.println("on failure" + t.getCause().toString());
+
+                if (t instanceof HttpException) {
+                    HttpException response = (HttpException)t;
+                    int code = response.code();
+                    System.out.println(response.message());
+                    System.out.println(code);
+                }
+            }
+        });
+
+        return comments;
+    }
+
+    public MutableLiveData<List<User>> getReactions(Integer postId) {
+
+        RestApi apiService = RestClient.getClient().create(RestApi.class);
+
+        apiService.getReactionUsers(postId).enqueue(new Callback<List<User>>() {
+            @Override
+            public void onResponse(Call<List<User>> call, Response<List<User>> response) {
+                System.out.println("on success");
+                users.setValue(response.body());
+            }
+
+            @Override
+            public void onFailure(Call<List<User>> call, Throwable t) {
+                System.out.println("on failure");
+                if (t.getCause() != null)
+                    System.out.println("on failure" + t.getCause().toString());
+
+                if (t instanceof HttpException) {
+                    HttpException response = (HttpException)t;
+                    int code = response.code();
+                    System.out.println(response.message());
+                    System.out.println(code);
+                }
+            }
+        });
+
+        return users;
     }
 
 
