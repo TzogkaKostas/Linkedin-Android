@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel;
 
 import com.example.linkedin.Model.Comment;
 import com.example.linkedin.Model.Post;
+import com.example.linkedin.Model.Reaction;
 import com.example.linkedin.Model.User;
 import com.example.linkedin.Repository.PostRepository;
 
@@ -30,7 +31,6 @@ public class PostViewModel extends ViewModel {
         return mutableLiveData;
     }
 
-
     public MutableLiveData<List<Post>> getPosts() {
         posts = postRepository.getPosts();
         return posts;
@@ -44,6 +44,18 @@ public class PostViewModel extends ViewModel {
     public MutableLiveData<List<User>> getReactions(Integer postId) {
         reactions = postRepository.getReactions(postId);
         return reactions;
+    }
+
+    public MutableLiveData<String> saveComment(Comment comment) {
+        mutableLiveData = postRepository.saveComment(comment);
+
+        return mutableLiveData;
+    }
+
+    public MutableLiveData<String> saveReaction(Reaction reaction) {
+        mutableLiveData = postRepository.saveReaction(reaction);
+
+        return mutableLiveData;
     }
 
 

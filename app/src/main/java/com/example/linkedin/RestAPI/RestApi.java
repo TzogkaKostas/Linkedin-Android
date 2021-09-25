@@ -10,6 +10,7 @@ import com.example.linkedin.Model.Experience;
 import com.example.linkedin.Model.Job;
 import com.example.linkedin.Model.Message;
 import com.example.linkedin.Model.Post;
+import com.example.linkedin.Model.Reaction;
 import com.example.linkedin.Model.Request;
 import com.example.linkedin.Model.User;
 
@@ -135,6 +136,12 @@ public interface RestApi {
 
 	@GET("post/{postId}/comments")
 	Call<List<User>> getReactionUsers(@Path("postId") Integer postId);
+
+	@POST("post/comment")
+	Call<ResponseBody> saveComment(@Body Comment comment);
+
+	@POST("post/reaction")
+	Call<ResponseBody> saveReaction(@Body Reaction reaction);
 
 	@POST("chat")
 	Call<ResponseBody> saveChat(@Body Chat chat);

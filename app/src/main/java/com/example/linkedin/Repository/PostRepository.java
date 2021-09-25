@@ -6,12 +6,14 @@ import androidx.lifecycle.MutableLiveData;
 import com.example.linkedin.Model.Comment;
 import com.example.linkedin.Model.Job;
 import com.example.linkedin.Model.Post;
+import com.example.linkedin.Model.Reaction;
 import com.example.linkedin.Model.User;
 import com.example.linkedin.RestAPI.RestApi;
 import com.example.linkedin.RestAPI.RestClient;
 
 import java.util.List;
 
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.HttpException;
@@ -142,5 +144,54 @@ public class PostRepository {
         return users;
     }
 
+    public MutableLiveData<String> saveComment(Comment comment) {
+
+        RestApi apiService = RestClient.getClient().create(RestApi.class);
+        apiService.saveComment(comment).enqueue(new Callback<ResponseBody>() {
+            @Override
+            public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+                if (response.isSuccessful()) {
+                    mutableLiveResponse.setValue("OK");
+                }
+                else {
+                    mutableLiveResponse.setValue("NOK");
+                }
+                System.out.println(response.message());
+            }
+            @Override
+            public void onFailure(Call<ResponseBody> call, Throwable t) {
+                if (t instanceof HttpException) {
+                    HttpException response = (HttpException)t;
+                    System.out.println(response.message());
+                }
+            }
+        });
+        return mutableLiveResponse;
+    };
+
+    public MutableLiveData<String> saveReaction(Reaction reaction) {
+
+        RestApi apiService = RestClient.getClient().create(RestApi.class);
+        apiService.saveReaction(reaction).enqueue(new Callback<ResponseBody>() {
+            @Override
+            public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+                if (response.isSuccessful()) {
+                    mutableLiveResponse.setValue("OK");
+                }
+                else {
+                    mutableLiveResponse.setValue("NOK");
+                }
+                System.out.println(response.message());
+            }
+            @Override
+            public void onFailure(Call<ResponseBody> call, Throwable t) {
+                if (t instanceof HttpException) {
+                    HttpException response = (HttpException)t;
+                    System.out.println(response.message());
+                }
+            }
+        });
+        return mutableLiveResponse;
+    };
 
 }
