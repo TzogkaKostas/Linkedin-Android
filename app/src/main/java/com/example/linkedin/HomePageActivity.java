@@ -13,14 +13,22 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.PopupMenu;
 import android.widget.RelativeLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.MutableLiveData;
 
+import com.example.linkedin.Model.Chat;
+import com.example.linkedin.Model.Comment;
+import com.example.linkedin.Model.Job;
 import com.example.linkedin.Model.Post;
+import com.example.linkedin.Model.User;
+import com.example.linkedin.ViewModel.JobViewModel;
 import com.example.linkedin.ViewModel.PostViewModel;
+import com.example.linkedin.ViewModel.UserViewModel;
+import com.google.android.material.snackbar.Snackbar;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -33,7 +41,6 @@ import static com.example.linkedin.R.string;
 public class HomePageActivity extends AppCompatActivity implements PopupMenu.OnMenuItemClickListener {
 
     private List<Post> personalPosts;
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -153,6 +160,10 @@ public class HomePageActivity extends AppCompatActivity implements PopupMenu.OnM
             final int N = number_of_posts; // total number of textviews to add
             final TextView[] myTextViews = new TextView[N]; // create an empty array;
             for (int i = 0; i < N; i++) {
+                final List<User> reactionUsers;
+                final List<Comment> reactionComments;
+                reactionUsers = new ArrayList<>();
+                reactionComments = new ArrayList<>();
                 // create a new textview and a new button
                 final TextView rowTextView = new TextView(this);
                 final Button rowButton = new Button(this);
@@ -161,7 +172,7 @@ public class HomePageActivity extends AppCompatActivity implements PopupMenu.OnM
                 // set properties
                 rowTextView.setText(personalPosts.get(i).getTextContent());
                 rowTextView.setTextSize(25);
-                rowButton.setText("react");
+                rowButton.setText("reacted users");
                 rowButton.setTextColor(Color.WHITE);
                 rowButton2.setText("see comments");
                 rowButton2.setTextColor(Color.WHITE);
@@ -179,30 +190,71 @@ public class HomePageActivity extends AppCompatActivity implements PopupMenu.OnM
                     @Override
                     public void onClick(View v) {
                         System.out.println("users that reacted");
+                        PostViewModel postViewModel = new PostViewModel();
+                        MutableLiveData<List<User>> mutableLiveData;
+                        mutableLiveData = postViewModel.getReactions(1);
+                        mutableLiveData.observeForever( users -> {
+                            reactionUsers.add(new User());
+                            if (users == null) {
+                                //Toast.makeText(getApplicationContext(),"No users reacted".toString(), Toast.LENGTH_LONG).show();
+                                Snackbar.make(v, "No user reacted", Snackbar.LENGTH_SHORT).show();
+                                return;
+                            }
+                            for (User user : users) {
+                                System.out.println(user);
+                                reactionUsers.add(user);
+                            }
+                    }
+                );
                     }
                 });
                 rowButton2.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
                         System.out.println("comments");
+                        PostViewModel postViewModel = new PostViewModel();
+                        MutableLiveData<List<Comment>> mutableLiveData;
+                        mutableLiveData = postViewModel.getComments(1);
+                        mutableLiveData.observeForever( comments -> {
+                            reactionComments.add(new Comment());
+                                    if (comments == null) {
+                                        String snackbarMessage="No user commented";
+                                        Snackbar.make(v, snackbarMessage, Snackbar.LENGTH_SHORT).show();
+                                        return;
+                                    }
+                                    String snackbarMessage="";
+                                    int comment_index=1;
+                                    for (Comment comment : comments) {
+                                        System.out.println(comment);
+                                        reactionComments.add(comment);
+                                        snackbarMessage=reactionComments.get(comment_index).getCommentText()+"\n"+snackbarMessage;
+                                        comment_index=comment_index+1;
+                                    }
+                                    Snackbar.make(v, snackbarMessage, Snackbar.LENGTH_SHORT).show();
+                                }
+                        );
                     }
                 });
+                Intent intent = new Intent(this, UploadCommentActivity.class);
                 rowButton3.setOnClickListener(new View.OnClickListener() {
-                    @Override
                     public void onClick(View v) {
                         System.out.println("add new comment");
+                        startActivity(intent);
                     }
                 });
             }
-
         });
     }
 
     private Integer getMyUserId() {
-
 		SharedPreferences prefs = this.getSharedPreferences(String.valueOf(R.string.preference_file),
 						Context.MODE_PRIVATE);
 		return prefs.getInt(String.valueOf(R.string.userId), -1);
     }
-
 }
+
+
+
+
+
+

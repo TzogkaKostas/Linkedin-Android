@@ -38,4 +38,35 @@ public class Comment {
 	public void setPostId(Integer postId) {
 		this.postId = postId;
 	}
+
+	public Comment() {
+	}
+
+	public Comment(Integer commentId, String commentText, Integer userIdCreator, Integer postId) {
+		this.commentId = commentId;
+		this.commentText = commentText;
+		this.userIdCreator = userIdCreator;
+		this.postId = postId;
+	}
+
+	public Comment(Integer commentId, String commentText, Integer postId) {
+		this.commentId = commentId;
+		this.commentText = commentText;
+		this.postId = postId;
+	}
+
+	public Comment(Integer commentId, String commentText) {
+		this.commentId = commentId;
+		this.commentText = commentText;
+	}
+
+	@Override
+	public String toString() {
+		return "Comment{" +
+				"commentId=" + commentId +
+				", commentText='" + commentText + '\'' +
+				", userIdCreator=" + userIdCreator +
+				", postId=" + postId +
+				'}';
+	}
 }
