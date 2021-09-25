@@ -144,7 +144,7 @@ public class HomePageActivity extends AppCompatActivity implements PopupMenu.OnM
         MutableLiveData<List<Post>> mutableLiveData;
         mutableLiveData = postViewModel.getPosts();
         mutableLiveData.observeForever( posts -> {
-            personalPosts.add(new Post());
+//            personalPosts.add(new Post());
             if (posts == null) {
                 System.out.println("xxx");
                 return;
@@ -160,6 +160,7 @@ public class HomePageActivity extends AppCompatActivity implements PopupMenu.OnM
             final int N = number_of_posts; // total number of textviews to add
             final TextView[] myTextViews = new TextView[N]; // create an empty array;
             for (int i = 0; i < N; i++) {
+                Integer postId = personalPosts.get(i).getPostId();
                 final List<User> reactionUsers;
                 final List<Comment> reactionComments;
                 reactionUsers = new ArrayList<>();
@@ -192,9 +193,8 @@ public class HomePageActivity extends AppCompatActivity implements PopupMenu.OnM
                         System.out.println("users that reacted");
                         PostViewModel postViewModel = new PostViewModel();
                         MutableLiveData<List<User>> mutableLiveData;
-                        mutableLiveData = postViewModel.getReactions(1);
+                        mutableLiveData = postViewModel.getReactions(postId);
                         mutableLiveData.observeForever( users -> {
-                            reactionUsers.add(new User());
                             if (users == null) {
                                 //Toast.makeText(getApplicationContext(),"No users reacted".toString(), Toast.LENGTH_LONG).show();
                                 Snackbar.make(v, "No user reacted", Snackbar.LENGTH_SHORT).show();
@@ -214,16 +214,15 @@ public class HomePageActivity extends AppCompatActivity implements PopupMenu.OnM
                         System.out.println("comments");
                         PostViewModel postViewModel = new PostViewModel();
                         MutableLiveData<List<Comment>> mutableLiveData;
-                        mutableLiveData = postViewModel.getComments(1);
+                        mutableLiveData = postViewModel.getComments(postId);
                         mutableLiveData.observeForever( comments -> {
-                            reactionComments.add(new Comment());
                                     if (comments == null) {
                                         String snackbarMessage="No user commented";
                                         Snackbar.make(v, snackbarMessage, Snackbar.LENGTH_SHORT).show();
                                         return;
                                     }
                                     String snackbarMessage="";
-                                    int comment_index=1;
+                                    int comment_index=0;
                                     for (Comment comment : comments) {
                                         System.out.println(comment);
                                         reactionComments.add(comment);
@@ -236,7 +235,7 @@ public class HomePageActivity extends AppCompatActivity implements PopupMenu.OnM
                     }
                 });
                 Intent intent = new Intent(this, UploadCommentActivity.class);
-                intent.putExtra("postId", (Serializable) personalPosts.get(i).getPostId() );
+                intent.putExtra("postId", (Serializable) postId );
                 rowButton3.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
                         System.out.println("add new comment");

@@ -62,8 +62,9 @@ public class Post {
 
     @Override
     public String toString() {
-        return "PostDto{" +
-                "userIdCreator=" + userIdCreator +
+        return "Post{" +
+                "postId=" + postId +
+                ", userIdCreator=" + userIdCreator +
                 ", textContent='" + textContent + '\'' +
                 ", multimediaId=" + multimediaId +
                 '}';
