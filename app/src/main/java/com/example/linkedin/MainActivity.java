@@ -51,15 +51,12 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
 
-            requestUser(userViewModel);
+            requestUser(userViewModel, JWT);
 
-            saveJWT(JWT);
-            Intent intent = new Intent(this, HomePageActivity.class);
-            startActivity(intent);
         });
     }
 
-    public void requestUser(UserViewModel userViewModel) {
+    public void requestUser(UserViewModel userViewModel, String JWT) {
         MutableLiveData<User> mutableLiveDataUser =
                 userViewModel.getUser(email.getText().toString(), password.getText().toString());
 
@@ -72,6 +69,9 @@ public class MainActivity extends AppCompatActivity {
             }
 
             saveUserId(user.getUserId());
+            saveJWT(JWT);
+            Intent intent = new Intent(this, HomePageActivity.class);
+            startActivity(intent);
         });
     }
 
