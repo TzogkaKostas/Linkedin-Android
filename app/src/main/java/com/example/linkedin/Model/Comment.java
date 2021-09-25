@@ -60,6 +60,17 @@ public class Comment {
 		this.commentText = commentText;
 	}
 
+	public Comment(String commentText, Integer postId) {
+		this.commentText = commentText;
+		this.postId = postId;
+	}
+
+	public Comment(String commentText, Integer userIdCreator, Integer postId) {
+		this.commentText = commentText;
+		this.userIdCreator = userIdCreator;
+		this.postId = postId;
+	}
+
 	@Override
 	public String toString() {
 		return "Comment{" +

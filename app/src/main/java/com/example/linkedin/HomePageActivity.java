@@ -236,6 +236,7 @@ public class HomePageActivity extends AppCompatActivity implements PopupMenu.OnM
                     }
                 });
                 Intent intent = new Intent(this, UploadCommentActivity.class);
+                intent.putExtra("postId", (Serializable) personalPosts.get(i).getPostId() );
                 rowButton3.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
                         System.out.println("add new comment");

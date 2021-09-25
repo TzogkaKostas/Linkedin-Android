@@ -23,12 +23,14 @@ import com.example.linkedin.ViewModel.PostViewModel;
 public class UploadCommentActivity extends AppCompatActivity {
     Button UploadComment;
     EditText textContent;
+    Integer postId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_upload_comment);
         textContent = findViewById(R.id.toUploadText);
+        postId = (Integer) getIntent().getSerializableExtra("postId");
     }
 
     public void onClickUploadCommentButton(View view) {
@@ -36,7 +38,8 @@ public class UploadCommentActivity extends AppCompatActivity {
 
         //textContent.getText().toString()
         MutableLiveData<String> mutableLiveDataUpdateUser =
-                postViewModel.saveComment (new Comment(1,textContent.getText().toString()));
+                postViewModel.saveComment (new Comment(textContent.getText().toString(), getMyUserId(),
+                        postId));
 
         mutableLiveDataUpdateUser.observeForever( response -> {
             if (response.equals("NOK")) {
@@ -57,6 +60,13 @@ public class UploadCommentActivity extends AppCompatActivity {
         SharedPreferences.Editor editor = sharedPref.edit();
         editor.putString(String.valueOf(R.string.JWT), userJWT);
         editor.apply();
+    }
+
+    private Integer getMyUserId() {
+
+        SharedPreferences prefs = this.getSharedPreferences(String.valueOf(R.string.preference_file),
+                Context.MODE_PRIVATE);
+        return prefs.getInt(String.valueOf(R.string.userId), -1);
     }
 
 }
