@@ -56,12 +56,12 @@ public class PostRepository {
     };
 
 
-    public MutableLiveData<List<Post>> getPosts() {
+    public MutableLiveData<List<Post>> getPosts(Integer userId) {
         MutableLiveData<List<Post>> posts= new MutableLiveData<>();;
 
         RestApi apiService = RestClient.getClient().create(RestApi.class);
 
-        apiService.getPosts().enqueue(new Callback<List<Post>>() {
+        apiService.getPosts(userId).enqueue(new Callback<List<Post>>() {
             @Override
             public void onResponse(Call<List<Post>> call, Response<List<Post>> response) {
                 System.out.println("on success");

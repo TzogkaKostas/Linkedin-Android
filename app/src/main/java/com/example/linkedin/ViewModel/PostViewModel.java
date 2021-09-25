@@ -31,8 +31,8 @@ public class PostViewModel extends ViewModel {
         return mutableLiveData;
     }
 
-    public MutableLiveData<List<Post>> getPosts() {
-        posts = postRepository.getPosts();
+    public MutableLiveData<List<Post>> getPosts(Integer userId) {
+        posts = postRepository.getPosts(userId);
         return posts;
     }
 

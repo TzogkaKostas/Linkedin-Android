@@ -5,6 +5,11 @@ public class Reaction {
 	private Integer userId;
 	private Integer postId;
 
+	public Reaction(Integer userId, Integer postId) {
+		this.userId = userId;
+		this.postId = postId;
+	}
+
 	public Integer getUserId() {
 		return userId;
 	}

@@ -22,9 +22,12 @@ import androidx.lifecycle.MutableLiveData;
 
 import com.example.linkedin.Model.Chat;
 import com.example.linkedin.Model.Comment;
+import com.example.linkedin.Model.Education;
 import com.example.linkedin.Model.Job;
 import com.example.linkedin.Model.Post;
+import com.example.linkedin.Model.Reaction;
 import com.example.linkedin.Model.User;
+import com.example.linkedin.ViewModel.EducationViewModel;
 import com.example.linkedin.ViewModel.JobViewModel;
 import com.example.linkedin.ViewModel.PostViewModel;
 import com.example.linkedin.ViewModel.UserViewModel;
@@ -142,7 +145,7 @@ public class HomePageActivity extends AppCompatActivity implements PopupMenu.OnM
     private void preparePosts() {
         PostViewModel postViewModel = new PostViewModel();
         MutableLiveData<List<Post>> mutableLiveData;
-        mutableLiveData = postViewModel.getPosts();
+        mutableLiveData = postViewModel.getPosts(getMyUserId());
         mutableLiveData.observeForever( posts -> {
 //            personalPosts.add(new Post());
             if (posts == null) {
@@ -186,6 +189,15 @@ public class HomePageActivity extends AppCompatActivity implements PopupMenu.OnM
                 llMain.addView(rowButton3);
                 // save a reference to the textview for later
                 myTextViews[i] = rowTextView;
+
+                rowTextView.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        System.out.println("pres on text");
+                        saveReaction(getMyUserId(), postId);
+                    }
+                });
+
                 //set up OnClickListener
                 rowButton.setOnClickListener(new View.OnClickListener() {
                     @Override
@@ -242,6 +254,24 @@ public class HomePageActivity extends AppCompatActivity implements PopupMenu.OnM
                         startActivity(intent);
                     }
                 });
+            }
+        });
+    }
+
+    private void saveReaction(Integer userId, Integer postId) {
+        PostViewModel postViewModel = new PostViewModel();
+
+        MutableLiveData<String> saveResponse =
+                postViewModel.saveReaction(new Reaction(userId, postId));
+
+        saveResponse.observeForever( response -> {
+            if (response.equals("OK")) {
+                System.out.println("reaction saved successfully!");
+                Toast.makeText(this, "This post was Liked!", Toast.LENGTH_LONG).show();
+            }
+            else {
+                System.out.println("reaction failed");
+                Toast.makeText(this, "reaction failed...", Toast.LENGTH_LONG).show();
             }
         });
     }

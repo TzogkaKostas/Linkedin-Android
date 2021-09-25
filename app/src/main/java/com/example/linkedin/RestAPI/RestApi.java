@@ -128,8 +128,8 @@ public interface RestApi {
 	@POST("post")
 	Call<Void> savePost(@Body Post post);
 
-	@GET("post/1")
-	Call<List<Post>> getPosts();
+	@GET("post/{userId}")
+	Call<List<Post>> getPosts(@Path("userId") Integer userId);
 
 	@GET("post/{postId}/comments")
 	Call<List<Comment>> getComments(@Path("postId") Integer postId);
