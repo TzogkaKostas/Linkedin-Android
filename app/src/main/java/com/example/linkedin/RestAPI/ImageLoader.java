@@ -139,7 +139,7 @@ public class ImageLoader {
 	}
 
 	public static String getMyJwt() {
-		return "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhbGJlcnRvMUBnbWFpbC5jb20iLCJleHAiOjE2MzI5Njg3MTh9.-jy2i6retAWTcY9oBcytiNaLh9JtXpgVVohXTU28TgnwO1V9GB3j1HP1mIL4qrdSokYq8lENxCJMhpjjQ6Jyjw";
+		return "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJyLndhdGVyc0BnbWFpbC5jb20iLCJleHAiOjE2MzM5MDQ0Mzh9.GNAytjGZ6kCR5_w1AImXIK_j5qgr-e5BB0tvPAVqdrNmyCZDlkFAb6fyA2djQdg-V266OQv3QX1K8qD3-4KZuA";
 
 //		SharedPreferences prefs =
 //				context.getSharedPreferences(String.valueOf(R.string.preference_file),
